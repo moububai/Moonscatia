@@ -3,6 +3,7 @@
 #define  DRIVER_H
 
 #include "Window.h"
+#include "IGameLoop.h"
 
 class Driver {
  public:
@@ -12,6 +13,4 @@ class Driver {
     View::Window m_window;
     std::unique_ptr<IGameLoop> m_loop;
 }
-
-
 #endif  //  DRIVER_H
