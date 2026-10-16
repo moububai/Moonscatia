@@ -2,19 +2,29 @@
 
 #include "DriverLoop.h"
 
-static constexpr Driver::Utils::Milliseconds s_timePerUpdate{100};
+#include <stdexcept>
+
+static constexpr Utils::Driver::Milliseconds s_timePerUpdate{100};
 
 DriverLoop::DriverLoop(SDL_Event exitCondition) :
         m_ifInLoop{false},
         m_controller{},
         m_exitCondition{exitCondition},
         m_event{},
-        m_updatableEntities{}
+        m_updatableEntities{},
+        m_rendableEntities{}
 {}
 
+void DriverLoop::addController(std::shared_ptr<IController> controller) {
+    throw std::logic_error("Call to add non-implemented controller to loop");
+}
+
+void DriverLoop::addWindow(Window *window) {
+    m_window = window;
+}
 
 void DriverLoop::loop() {
-    using namespace Driver::Utils;
+    using namespace Utils::Driver;
 
     m_ifInLoop = true;
     Milliseconds previousTime{SDL_GetTicks64};
@@ -38,7 +48,7 @@ void DriverLoop::loop() {
 }
 
 void DriverLoop::processInput() {
-    using namespace Driver::Utils;
+    using namespace Utils::Driver;
 
     while (getEventStatus(SDL_PollEvent(&m_event)) == EventStatus::PENDING) {
         if (m_event.type == m_exitCondition.type) {
@@ -49,4 +59,23 @@ void DriverLoop::processInput() {
     }
 }
 
+void DriverLopp::update() {
+    for (auto &updatableEntity : m_updatableEntities) {
+        updatableEntity->update();
+    }
+}
+
+void DriverLoop::render(const std::uint64_t frameDistance) {
+    if (SDL_SetRenderDrawColor(m_window.getRenderer(), 0xFF, 0xFF, 0xFF, 0xFF) < 0) {
+        throw std::logic_error(std::format("Call to render draw failed with error :\t{}",
+                SDL_GetError()));
+    }
+
+    if (SDL_RenderClear(m_window.getRenderer()) < 0) {
+        throw std::logic_error(std::format("Call to clear renderer failed with error :\t{}",
+                SDL_GetError()));
+    }
+
+    SDL_RenderPresent(m_window.getRenderer());
+}
 

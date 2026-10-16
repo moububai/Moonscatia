@@ -8,6 +8,4 @@ class Updatable {
  protected:
     Updatable() = default;
 };
-
-
 #endif  //  UPDATATBLE_H

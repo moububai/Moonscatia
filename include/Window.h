@@ -50,7 +50,7 @@ namespace Utils {
 }
 class Window {
  public:
-     explicit Window(std::string name);
+     explicit Window(std::string name = "Moonvania);
      Window(const Window&) = delete;
      Window &operator=(const Window&) = delete;
      Window(Window&&) = delete;

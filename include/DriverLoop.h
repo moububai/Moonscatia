@@ -19,7 +19,7 @@
  *
  */
 
-namespace Driver::Utils {
+namespace Utils::Driver {
 enum class EventStatus {
     PENDING,
     NONE,
@@ -38,7 +38,12 @@ using Milliseconds = std::uint64_t;
 class DriverLoop : public IGameLoop {
  public:
     explicit DriverLoop(SDL_Event exitCondition);
-    void addController(std::shared_ptr<IController> controller);
+
+    void addController(std::shared_ptr<IController> controller) override;
+    void addWindow(View::Window *window) override;
+    void addUpdatableEntity(Updatable *entitiy) override {};
+    void addRendableEntity(Rendable *entity) override {};
+
     void loop() override;
  protected:
     void processInput() override;
@@ -46,9 +51,11 @@ class DriverLoop : public IGameLoop {
     void render(const std::uint64_t frameDistance) override;
  private:
     bool m_ifInLoop{};
+    View::Window *m_window{};
     std::shared_ptr<IController> m_controller;
     SDL_Event m_exitCondition{};
     SDL_Event m_event{};
     std::forward_list<Updatable*> m_updatableEntities;
+    std::forward_list<Renderable*> m_rendableEntities;
 };
 #endif  //  DRIVER_LOOP_H
