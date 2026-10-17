@@ -4,7 +4,7 @@
 
 #include "IGameLoop.h"
 #include "Updatable.h"
-#include "IController"
+#include "IController.h"
 
 #include <SDL2/SDL.h>
 
@@ -25,7 +25,7 @@ enum class EventStatus {
     NONE,
 };
 
-EventStatus getEventStatus(std::int32_t pollevent) {
+inline EventStatus getEventStatus(std::int32_t pollevent) {
     if (pollevent == 1) {
         return EventStatus::PENDING;
     }
@@ -37,7 +37,7 @@ using Milliseconds = std::uint64_t;
 
 class DriverLoop : public IGameLoop {
  public:
-    explicit DriverLoop(SDL_Event exitCondition);
+    explicit DriverLoop(SDL_EventType exitCondition);
 
     void addController(std::shared_ptr<IController> controller) override;
     void addWindow(View::Window *window) override;
@@ -53,9 +53,9 @@ class DriverLoop : public IGameLoop {
     bool m_ifInLoop{};
     View::Window *m_window{};
     std::shared_ptr<IController> m_controller;
-    SDL_Event m_exitCondition{};
+    SDL_EventType m_exitCondition{};
     SDL_Event m_event{};
     std::forward_list<Updatable*> m_updatableEntities;
-    std::forward_list<Renderable*> m_rendableEntities;
+    std::forward_list<Rendable*> m_rendableEntities;
 };
 #endif  //  DRIVER_LOOP_H

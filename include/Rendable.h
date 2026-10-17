@@ -6,6 +6,6 @@ class Rendable {
     virtual void render();
  protected:
     Rendable() = default;
-}
+};
 
 #endif  //  RENDABLE_H

@@ -1,8 +1,9 @@
 //  Copyright 2026 Moububai
 
-#include "Driver.cpp"
+#include "Driver.h"
 
 #include <SDL2/SDL.h>
+#include <SDL2/SDL_image.h>
 
 //  Change later
 static void initalizeSDL();

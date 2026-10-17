@@ -9,7 +9,7 @@ Window::Window(std::string name) :
         m_width{1920},  //  Change later system config file?
         m_height{1080}, //  All the following
         m_name{name},  //  But past this should be fine
-        m_window{Utils::sdlCreateWindow(name.c_str(), width, height, SDL_WINDOW_SHOWN),
+        m_window{Utils::sdlCreateWindow(name.c_str(), m_width, m_height, SDL_WINDOW_SHOWN),
                  Utils::sdlDestroyWindow},
         m_renderer{Utils::sdlCreateRenderer(m_window.get(),
                 SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC),
@@ -25,7 +25,7 @@ SDL_Renderer *Window::getRenderer() noexcept {
 }
 
 std::int32_t Window::getWidth() const {
-    reutrn m_width;
+    return m_width;
 }
 
 std::int32_t Window::getHeight() const {
@@ -33,6 +33,6 @@ std::int32_t Window::getHeight() const {
 }
 
 const std::string &Window::getName() const {
-    retunr m_name;
+    return m_name;
 }
 }

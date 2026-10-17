@@ -5,6 +5,7 @@
 #include <SDL2/SDL.h>
 
 #include <memory>
+#include <utility>
 #include <string>
 #include <cstdint>
 #include <stdexcept>
@@ -12,22 +13,22 @@
 
 namespace View {
 namespace Utils {
-    auto sdlDestoryWindow = [](SDL_Window *window) {
+    inline auto sdlDestroyWindow = [](SDL_Window *window) {
         if (window) {
             SDL_DestroyWindow(window); 
         }
     };
 
-    auto sdlDestoryRenderer = [](SDL_Renderer *renderer) {
+    inline auto sdlDestroyRenderer = [](SDL_Renderer *renderer) {
         if (renderer) {
             SDL_DestroyRenderer(renderer);
         }
-    }
+    };
 
     template <typename T>
-    SDL_Window *sdlCreateWindow(T&& name,
+    inline SDL_Window *sdlCreateWindow(T &&name,
             std::int32_t width, std::int32_t height, std::uint32_t flags) {
-        auto window = SDL_CreateWindow(std::forward(name),
+        auto window = SDL_CreateWindow(std::forward<T>(name),
                 SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED,
                 width, height, flags);
 
@@ -38,7 +39,7 @@ namespace Utils {
         return window;
     }
 
-    SDL_Renderer *sdlCreateRenderer(SDL_Window *window, std::uint32_t flags) {
+    inline SDL_Renderer *sdlCreateRenderer(SDL_Window *window, std::uint32_t flags) {
         auto renderer = SDL_CreateRenderer(window, -1, flags);
 
         if (!renderer) {
@@ -50,7 +51,7 @@ namespace Utils {
 }
 class Window {
  public:
-     explicit Window(std::string name = "Moonvania);
+     explicit Window(std::string name = "Moonvania");
      Window(const Window&) = delete;
      Window &operator=(const Window&) = delete;
      Window(Window&&) = delete;
@@ -68,8 +69,8 @@ class Window {
      std::int32_t m_width{};
      std::int32_t m_height{};
      std::string m_name;
-     std::unique_ptr<SDL_Window, decltype(sdlDestroyWindow)> m_window;
-     std::unique_ptr<SDL_Renderer, decltype(sdlDestroyRenderer)> m_renderer;
+     std::unique_ptr<SDL_Window, decltype(Utils::sdlDestroyWindow)> m_window;
+     std::unique_ptr<SDL_Renderer, decltype(Utils::sdlDestroyRenderer)> m_renderer;
 };
 
 }
