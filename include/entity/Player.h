@@ -10,8 +10,6 @@
 class Player : public Entity {
  public:
     Player();
-    void addController(std::shared_ptr<IController> controller);
  private:
-    std::shared_ptr<IController> m_controller;
 };
 #endif  //  PLAYER_H
