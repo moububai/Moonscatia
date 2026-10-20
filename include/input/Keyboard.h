@@ -1,8 +1,6 @@
 //  Copyright 2026 Moububai
-#ifndef  ACTION_KEYBOARD_H
-#define  ACTION_KEYBOARD_H
-
-#include "ActionController.h"
+#ifndef  KEYBOARD_H
+#define  KEYBOARD_H
 
 #include <SDL2/SDL.h>
 
@@ -11,13 +9,13 @@
 
 using KeySize = std::int32_t;
 
-class ActionKeyboard : public ActionController {
+class Keyboard : public IController{
  public:
-    ActionKeyboard();
-    ActionKeyboard(const ActionKeyboard&) = delete;
-    ActionKeyboard& operator=(const ActionKeyboard&) = delete;
-    ActionKeyboard(ActionKeyboard&&) = delete;
-    ActionKeyboard& operator=(ActionKeyboard&&) = delete;
+    Keyboard();
+    Keyboard(const Keyboard&) = delete;
+    Keyboard& operator=(const Keyboard&) = delete;
+    Keyboard(Keyboard&&) = delete;
+    Keyboard& operator=(Keyboard&&) = delete;
 
     void handleEvent(SDL_Event &event) override ;
     void assignAction(ActionState action, SDL_KeyCode key);
@@ -27,4 +25,4 @@ class ActionKeyboard : public ActionController {
     std::unordered_map<ActionState, SDL_KeyCode> m_actionKeys;
     std::array<bool, KeySize> m_keyboard;
 };
-#endif  //  ACTION_KEYBOARD_H
+#endif  //  KEYBOARD_H

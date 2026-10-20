@@ -10,6 +10,4 @@ class IController {
  protected:
     IController() = default;
 };
-
-
 #endif  //  I_CONTROLLER_H
