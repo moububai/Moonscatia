@@ -2,6 +2,7 @@
 #ifndef  DRIVER_LOOP_H
 #define  DRIVER_LOOP_H
 
+#include "InputHandler.h"
 #include "IGameLoop.h"
 #include "Updatable.h"
 #include "IController.h"
@@ -17,6 +18,8 @@
  *
  * Adding a Scene of updatable and rendable objects
  *
+ *
+ * Seperate Inputs from DriverLoop later on
  */
 
 namespace Utils::Driver {
@@ -52,7 +55,8 @@ class DriverLoop : public IGameLoop {
  private:
     bool m_ifInLoop{};
     View::Window *m_window{};
-    std::shared_ptr<IController> m_controller;
+    std::shared_ptr<Keyboard> m_controller;  //  abstract to list of controls?
+    InputHandler m_inputHandler{};
     SDL_EventType m_exitCondition{};
     SDL_Event m_event{};
     std::forward_list<Updatable*> m_updatableEntities;

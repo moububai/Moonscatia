@@ -8,7 +8,8 @@ static constexpr Utils::Driver::Milliseconds s_timePerUpdate{100};
 
 DriverLoop::DriverLoop(SDL_EventType exitCondition) :
         m_ifInLoop{false},
-        m_controller{},
+        m_controller{new Input::Keyboard{}},
+        m_inputHanlder{m_controller}
         m_exitCondition{exitCondition},
         m_event{},
         m_updatableEntities{},
@@ -55,11 +56,14 @@ void DriverLoop::processInput() {
             m_ifInLoop = false;
             return;
         }
-        //  m_controller->handleEvent(m_event);
+        m_controller->handleEvent(m_event);
     }
+
 }
 
 void DriverLoop::update() {
+    m_inputHandler.processInput();  //  may need to move to procesInput
+
     for (auto &updatableEntity : m_updatableEntities) {
         updatableEntity->update();
     }

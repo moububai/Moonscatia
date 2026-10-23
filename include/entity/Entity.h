@@ -18,7 +18,7 @@ enum class EntityState {
     JUMP,
 };
 
-cass Entity : public Updatable, public Rendable {
+class Entity : public Updatable, public Rendable {
   public:
     void update() override final;
     void render() override final;

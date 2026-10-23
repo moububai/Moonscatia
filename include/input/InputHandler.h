@@ -6,7 +6,8 @@
 #include "ICommand.h"
 
 #include <unordered_map>
-#include <forward_list>
+#include <vector>
+#include <memory>
 
 /**
  *
@@ -18,16 +19,15 @@
 
 class InputHandler {
  public:
-    InputHandler();
+    InputHandler(std::shraed_ptr<Keyboard> keyboard);
     InputHandler(const InputHandler&) = delete;
     InputHandler &operator=(const InputHandler&) = delete;
     InputHandler(InputHandler&&) = delete;
     InputHanlder &operator=(InputHandler&&) = delete;
 
-    void setInput(Keyboard *keyboard);
     void setCommand(SDL_KeyCode key, ICommand *command);
+    void processInput();
  private:
-    Keyboard *m_keyboard{};
-    std::unordered_map<SDL_KeyCode, std::foward_list<ICommand*> m_commands;
+    std::unordered_map<SDL_KeyCode, std::vector<ICommand*> m_inputCommands;
 };
 #endif  //  INPUT_HANDLER_H
