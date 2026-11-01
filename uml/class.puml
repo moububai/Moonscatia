@@ -1,0 +1,176 @@
+@startuml
+header Moonvania
+title Class Diagram
+left to right direction
+
+' Sprites, Terrain, collisions, physics not implemented
+' Seperate into namespaces
+' Work on Sequence Diagram for IController Input next
+' Fill in class methods before sequence diagram
+
+enum EntityAction << Class >> {
+ +MOVE
+}
+
+abstract class Entity {
+ #Entity(updateStrategy : shared_ptr<EntityUpdateStrategy>, movementStrategy : shared_ptr<EntityMovementStrategy>)
+ +update() : void
+ +render() : void
+ +setUpdateStrategy(updateStrategy : shared_ptr<EntityUpdateStrategy>) : void
+ +setMovementStrategy(movementStrategy : shared_ptr<EntityMovementStrategy>) : void
+ +performAction(action : EntityAction) : void
+}
+
+class Monster {
+ +Monster()
+}
+
+class Player {
+ +Player()
+}
+
+interface EntityUpdateStrategy {
+ #EntityUpdateStrategy()
+ +update() : void
+}
+
+interface EntityMovementStrategy {
+ #EntityMovementStrategy()
+ +move(coordinate : Polar::Coords) : void
+}
+
+class EntityGhostMovement {
+ +EntityGhostMovement()
+ +move(coordinate : Polar::Coords) : void
+}
+
+interface ICommand {
+ #ICommand()
+ +execute() : void
+ +execute(coodinate : Polar::Coords) : void
+}
+
+class EntityCommand {
+ +EntityCommand(action : EntityAction, entity : Entity)
+ +execte() : void
+ +execute(coodinate : Polar::Coords) : void
+
+ -m_entity : Entity*
+ -m_action : EntityAction
+}
+
+class InputHandler {
+ +InputHandler()
+ +setCommand(key : SDL_KeyCode, command : ICommand*)
+ +processInput(keyboard : Keyboard*) : void
+ -m_inputCommands : unordered_map<SDL_KeyCode, vector<ICommand*>>
+}
+
+class Keyboard {
+ +Keyboard()
+ +hanldeEvent(event : SDL_Event&) : void
+ +keyPressed(SDL_KeyCode key) : bool
+ -m_keys : std::array<bool, std::int32_t>
+}
+
+interface IController {
+ #IController()
+ +hanldeEvent(event : SDL_Event&) : void
+}
+
+class DriverLoop {
+ +DriverLoop(exitCondition : SDL_EventType)
+ +addController(controller : std::shared_ptr<IController>) : void
+ +addWindow(window : View::Window*) : void
+ +addUpdatable(updatable : Updatable*) : void
+ +addRendable(rendable : Rendable*) : void
+ +loop() : void
+ #processInput() : void
+ #update() : void
+ #render(frameDistance : std::uint64_t) : void
+
+ -m_ifInLoop : bool
+ -m_window : View::Window*
+ -m_controllers : vector<shared_ptr<IController>>
+ -m_inputHandler : InputHandler
+ -m_userEvents : SDL_Event
+ -m_updatables : forward_list<Updatable*>
+ -m_rendables : forward_list<Rendable*>
+
+}
+
+interface IGameLoop {
+ #IGameLoop()
+ +addController(controller : std::shared_ptr<IController>) : void
+ +addWindow(window : View::Window*) : void
+ +addUpdatable(updatable : Updatable*) : void
+ +addRendable(rendable : Rendable*) : void
+ +loop() : void
+ #processInput() : void
+ #update() : void
+ #render(frameDistance : std::uint64_t) : void
+}
+
+class Driver {
+ +Driver()
+ +start : void
+ -m_window : View::Window
+ -m_loop : unique_ptr<IGameLoop>
+}
+
+interface Rendable {
+ #Rendable() 
+ +render() : void
+}
+
+interface Updatable {
+ #Updatable()
+ +update() : void
+}
+
+class Window {
+ +Window (name : std::string)
+ +getWindow() : SDL_Window*
+ +getRenderer() : SDL_Renderer*
+ +getWidth() : std::int32_t
+ +getHeight() : std::int32_t
+ +getName() : const std::string&
+ -m_width : std::int32_t
+ -m_height : std::int32_t
+ -m_name : std::string
+ -m_window : unique_ptr<SDL_Window>
+ -m_renderer : unique_ptr<SDL_Renderer>
+}
+
+DriverLoop ..|> IGameLoop : Implements
+
+Driver *-- IGameLoop : has
+Driver *-- Window : has
+
+EntityGhostMovement ..|> EntityMovementStrategy : Implements
+EntityNothingUpdate ..|> EntityUpdateStrategy : Implements
+
+DriverLoop o-- IController : has one or many
+DriverLoop *-- InputHandler : has
+DriverLoop *-- Entity : Has many 
+
+Keyboard ..|> IController : Implements
+
+InputHandler --> IController : Uses
+InputHandler o-- EntityCommand : Contains Many
+
+EntityCommand o-- Entity : Contains
+EntityCommand ..|> ICommand : Implements
+Entity --> EntityAction : uses
+
+Entity ..|> Rendable : Implements
+Entity ..|> Updatable : Implements
+
+Entity o-- EntityMovementStrategy : Contains
+Entity o-- EntityUpdateStrategy : Contains
+Entity *-- Sprite : has a
+
+
+Monster --|> Entity : Extends
+Player --|> Entity : Extends
+@enduml

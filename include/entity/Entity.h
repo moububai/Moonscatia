@@ -2,38 +2,37 @@
 #ifndef  ENTITY_H
 #define  ENTITY_H
 
-#include "EntityRenderStrategy.h"
+#include "EntityMovementStrategy.h"
 #include "EntityUpdateStrategy.h"
 #include "Rendable"
 #include "Updatable.h"
+#include "EntityAction.h"
 
 #include <memory>
 
 //  Abstract away Images in next update
 //  Currently Just using blocks and states
-
-enum class EntityState {
-    WALK,
-    RUN,
-    JUMP,
-};
+//  Use Flyweight pattern
 
 class Entity : public Updatable, public Rendable {
   public:
+    virtual ~Entity() = default;
     void update() override final;
     void render() override final;
 
     void setUpdateStrategy(
-        std::unique_ptr<Entity::UpdatableStrategy> updateStrategy) final;
-    void setRenderStrategy(
-        std::unique_ptr<Entity::RenderStrategy> renderStrategy) final;
+        std::unique_ptr<EntityUpdateStrategy> updateStrategy) final;
+    void setMovementStrategy(
+        std::unique_ptr<EntityMovementStrategy> movementStrategy) final;
 
+    void performAction(EntityAction action, Polar::Coordinates coord) final;
   protected:
-    Entity(std::unique_ptr<Entity::UpdatableStrategy> updateStrategy,
-            std::unique_ptr<Entity::RenderStrategy> renderStrategy) = default;
+    Entity(std::unique_ptr<EntityUpdateStrategy> updateStrategy,
+            std::unique_ptr<EntityMovementStrategy> movementStrategy) = default;
 
   private:
-    std::unique_ptr<Entity::UpdatableStrategy> m_updateStrategy{};
-    std::unique_ptr<Entity::RenderStrategy> m_renderStrategy{};
+    Cartesian::Vector<double, 3> m_position;
+    std::unique_ptr<EntityUpdateStrategy> m_updateStrategy{};
+    std::unique_ptr<EntityMovementStrategy> m_movementStrategy{};
 };
 #endif //  ENTITY_H

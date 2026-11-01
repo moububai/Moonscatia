@@ -2,10 +2,10 @@
 #ifndef  ENTITY_UPDATE_STRATEGY_H
 #define  ENTITY_UPDATE_STRATEGY_H
 
-//  Rename with I prefix later
 class EntityUpdateStrategy {
  public:
     virtual void update() = 0;
+    virtual ~EntityUpdateStrategy() = default;
  protected:
     EntityUpdateStrategy();
 };

@@ -22,7 +22,7 @@ class Keyboard : public IController {
     bool keyPressed(SDL_KeyCode key) const;
 
  private:
-    std::array<bool, KeySize> m_keyboard;
+    std::array<bool, KeySize> m_keys;
 };
 }
 #endif  //  KEYBOARD_H

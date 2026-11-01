@@ -1,6 +1,6 @@
 //  Copyright 2026 Moububai
-#ifndef  POSITION_H
-#define  POSITION_H
+#ifndef  COORDINATES_H
+#define  COORDINATES_H
 
 #include <cstdio>
 #include <array>
@@ -27,7 +27,14 @@ T distance(const Vector<T, N> &start, const Vector2D<T, N> &end) {
 }
 
 //  angle formula later if needed
-
 }
 
-#endif  //  POSITION_H
+//  Need translation between Cartesian and Polar
+namespace Polar {
+template <typename T, std::size N = 2>
+struct Coordinte {
+    double angle{};
+    std::array<T, N> distance{};
+};
+}
+#endif  //  COORDINATES_H

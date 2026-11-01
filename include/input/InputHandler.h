@@ -26,7 +26,7 @@ class InputHandler {
     InputHanlder &operator=(InputHandler&&) = delete;
 
     void setCommand(SDL_KeyCode key, ICommand *command);
-    void processInput();
+    void processInput(const Keyboard &keyboard);
  private:
     std::unordered_map<SDL_KeyCode, std::vector<ICommand*> m_inputCommands;
 };

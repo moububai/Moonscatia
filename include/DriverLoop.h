@@ -53,13 +53,13 @@ class DriverLoop : public IGameLoop {
     void update() override;
     void render(const std::uint64_t frameDistance) override;
  private:
-    bool m_ifInLoop{};
+    bool m_ifLooping{};
     View::Window *m_window{};
     std::shared_ptr<Keyboard> m_controller;  //  abstract to list of controls?
     InputHandler m_inputHandler{};
     SDL_EventType m_exitCondition{};
-    SDL_Event m_event{};
-    std::forward_list<Updatable*> m_updatableEntities;
-    std::forward_list<Rendable*> m_rendableEntities;
+    SDL_Event m_userEvents{};
+    std::forward_list<Updatable*> m_updatables;
+    std::forward_list<Rendable*> m_rendables;
 };
 #endif  //  DRIVER_LOOP_H

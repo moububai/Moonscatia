@@ -1,0 +1,34 @@
+@startuml
+header Moonvania
+title Player Movement
+
+autonumber "<b>[00]"
+
+actor Player
+
+participant "__:driver__" as driver
+participant "__:driverLoop__" as driverLoop
+participant "__:keyboard__" as keyboard
+participant "__:inputHandler__" as inputHandler
+participant "__:entityCommand__" as entityCommand
+participant "__:entity__" as entity
+participant "__:entityMovement__" as entityMovement
+
+Player --> driver : Initaites Driver
+driver --> driverLoop : Start Gameplay Loop
+
+group Movement Input
+driverLoop --> keyboard : recordInput()
+return  updated key states
+driverLoop --> inputHandler : update()
+inputHandler --> entityCommand : execute()
+entityCommand --> entity : performAction()
+entity -->entityMovement : move()
+return new (x,y) location
+inputHandler --> inputHandler : Repeat for each action key
+end
+inputHandler --> driverLoop : exit condition
+driverLoop --> driver : done
+driver --> Player : Close game
+
+@enduml
