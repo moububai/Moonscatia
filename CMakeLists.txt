@@ -12,6 +12,8 @@ include_directories(${SDL2_INCLUDE_DIR})
 include_directories(
  ${PROJECT_SOURCE_DIR}/include
  ${PROJECT_SOURCE_DIR}/src
+ ${PROJECT_SOURCE_DIR}/src/*
+ ${PROJECT_SOURCE_DIR}/include/*
 )
 
 file(GLOB SOURCES

@@ -3,6 +3,7 @@
 #define  COORDINATES_H
 
 #include <cstdio>
+#include <cmath>
 #include <array>
 
 namespace Cartesian {
@@ -31,10 +32,32 @@ T distance(const Vector<T, N> &start, const Vector2D<T, N> &end) {
 
 //  Need translation between Cartesian and Polar
 namespace Polar {
-template <typename T, std::size N = 2>
+template <typename T, std::size_t N = 2>
 struct Coordinte {
     double angle{};
     std::array<T, N> distance{};
 };
 }
+
+//  Only defined for N = 2, change later
+template <typename T, std::size_t N = 2>
+Cartseian::Vector<T, N> PolarToCartesian(Polar::Coordinate coordinate) {
+    Cartesian::Vector<T, N> vec{};
+
+    vec.at(Cartesian::X) = r * std::cos(coordinates.angle);
+    vec.at(Cartesian::Y) = r * std::sin(coordinates.angle);
+    return vec;
+}
+
+template <typename  T, std::size_t N = 2> 
+Cartesian::Vector<T, N> addCartesian(const Cartesian::Vector<T, N> &left,
+        const Cartesian::Vector<T, N> &right) {
+    Cartesian::Vector<T, N> vec{};
+
+    for (std::int32_t i{}; i < N; ++i) {
+        vec.at(i) = left.at(i) + right.at(i);
+    }
+    return vec;
+}
+
 #endif  //  COORDINATES_H

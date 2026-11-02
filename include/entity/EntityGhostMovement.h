@@ -4,6 +4,7 @@
 
 #include "EntityMovementStrategy.h"
 #include "Entity.h"
+#include "Coordinate.h"
 
 class EntityGhostMovement : public EntityMovementStrategy {
  public:

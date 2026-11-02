@@ -20,7 +20,6 @@ class Keyboard : public IController {
 
     void handleEvent(SDL_Event &event) override ;
     bool keyPressed(SDL_KeyCode key) const;
-
  private:
     std::array<bool, KeySize> m_keys;
 };

@@ -2,21 +2,21 @@
 
 #include "InputHandler.h"
 
-InputHander::InputHandler(std::shared_ptr<Keyboard> keyboard) :
-        m_keyboard{keyboard}
-{}
-
-void InputHandler::setInput(Keyboard *keyboard) {
-    m_keyboard = keyboard;
-}
-
 void InputHandler::setCommand(SDL_KeyCode key, ICommand *command) {
-    m_inputCommands[key].push_back(command);
+    m_inputCommands[key].insert(command);
 }
 
-void InputHandler::processInput() {
+void InputHandler::removeCommand(const SDL_KeyCode key, const ICommand *command) {
+    if (!m_inputCommands.contains(key) || !m_inputCommands[key].contains(command)) {
+        return;
+    }
+
+    m_inputCommands[key].erase(command);
+}
+
+void InputHandler::processInput(const Keyboard &keyboard) {
     for (auto &inputCommand : m_inputCommands) {
-        if (!m_keyboard.keyPressed(inputCommand.first) {
+        if (!keyboard.keyPressed(inputCommand.first) {
             continue;
         }
 
@@ -25,3 +25,5 @@ void InputHandler::processInput() {
         }
     }
 }
+
+

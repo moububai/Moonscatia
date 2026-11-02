@@ -9,5 +9,4 @@ class EntityNothingUpdate() : public EntityUpdateStrategy {
     EntityNothingUpdate() = default;
     void update() override {};
 };
-
 #endif  //  ENTITY_NOTHING_UPDATE_H

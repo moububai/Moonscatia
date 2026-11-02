@@ -7,13 +7,13 @@
 static constexpr Utils::Driver::Milliseconds s_timePerUpdate{100};
 
 DriverLoop::DriverLoop(SDL_EventType exitCondition) :
-        m_ifInLoop{false},
+        m_ifLooping{false},
         m_controller{new Input::Keyboard{}},
-        m_inputHanlder{m_controller}
+        m_inputHanlder{}
         m_exitCondition{exitCondition},
-        m_event{},
-        m_updatableEntities{},
-        m_rendableEntities{}
+        m_userEvents{},
+        m_updatables{},
+        m_rendables{}
 {}
 
 void DriverLoop::addController(std::shared_ptr<IController> controller) {
@@ -31,7 +31,7 @@ void DriverLoop::loop() {
     Milliseconds previousTime{SDL_GetTicks64()};
     Milliseconds lag{};
 
-    while (m_ifInLoop) {
+    while (m_ifLooping) {
         Milliseconds currentTime{SDL_GetTicks64()};
         Milliseconds elapsedTime{currentTime - previousTime};
         previousTime = currentTime;
@@ -51,19 +51,17 @@ void DriverLoop::loop() {
 void DriverLoop::processInput() {
     using namespace Utils::Driver;
 
-    while (getEventStatus(SDL_PollEvent(&m_event)) == EventStatus::PENDING) {
-        if (m_event.type == m_exitCondition) {
-            m_ifInLoop = false;
+    while (getEventStatus(SDL_PollEvent(&m_userEvents)) == EventStatus::PENDING) {
+        if (m_userEvents.type == m_exitCondition) {
+            m_ifLooping = false;
             return;
         }
-        m_controller->handleEvent(m_event);
+        m_controller->handleEvent(m_userEvents);
     }
-
+    m_inputHandler.processInput(*m_controller.get());
 }
 
 void DriverLoop::update() {
-    m_inputHandler.processInput();  //  may need to move to procesInput
-
     for (auto &updatableEntity : m_updatableEntities) {
         updatableEntity->update();
     }

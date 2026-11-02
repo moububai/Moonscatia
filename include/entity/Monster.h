@@ -6,6 +6,6 @@
 
 class Monster : public Entity {
  public:
-    Monster();
+    Monster() {}
 };
 #endif  //  MONSTER_H
