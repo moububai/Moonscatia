@@ -6,6 +6,7 @@
 #include "IGameLoop.h"
 #include "Updatable.h"
 #include "IController.h"
+#include "Keyboard.h"
 
 #include <SDL2/SDL.h>
 
@@ -55,7 +56,7 @@ class DriverLoop : public IGameLoop {
  private:
     bool m_ifLooping{};
     View::Window *m_window{};
-    std::shared_ptr<Keyboard> m_controller;  //  abstract to list of controls?
+    std::shared_ptr<Input::Keyboard> m_controller;  //  abstract to list of controls?
     InputHandler m_inputHandler{};
     SDL_EventType m_exitCondition{};
     SDL_Event m_userEvents{};

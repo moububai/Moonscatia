@@ -6,7 +6,7 @@ EntityGhostMovement::EntityGhostMovement(Entity &entity) :
         m_entity{entity}
 {}
 
-void EntityGhostMovement::move(Polar::Coordinte coordinate) {
+void EntityGhostMovement::move(Polar::Coordinate<double> coordinate) {
     auto &position = m_entity.getPosition();
-    m_entity.setPosition(addCartesian(position, PolarToCartesian(coordinate)));
+    m_entity.setPosition(addCartesian(position, PolarToCartesian<double, 3>(coordinate)));
 }

@@ -4,7 +4,8 @@
 
 class Updatable {
  public:
-    virtual void update();
+    virtual void update() = 0;
+    virtual ~Updatable() = default;
  protected:
     Updatable() = default;
 };

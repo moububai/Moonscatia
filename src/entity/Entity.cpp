@@ -5,31 +5,41 @@
 #include "Entity.h"
 
 Entity::Entity(std::unique_ptr<EntityUpdateStrategy> updateStrategy,
-               std::unique_ptr<EntityMovemenetStrategy> movementStrategy) :
-        m_updateStrategy{updateStrategy},
-        m_movementStrategy{movementStrategy}
+               std::unique_ptr<EntityMovementStrategy> movementStrategy) :
+        m_updateStrategy{std::move(updateStrategy)},
+        m_movementStrategy{std::move(movementStrategy)}
 {}
 
-void Entity::update() final {
+void Entity::update() {
     m_updateStrategy->update();
 }
 
-void Entity::render() final {}
+void Entity::render() {}
+
+const Cartesian::Vector<double, 3> &Entity::getPosition() const {
+    return m_position;
+}
+
+void Entity::setPosition(const Cartesian::Vector<double, 3> &position) {
+    m_position = position;
+}
+
 
 void Entity::setUpdateStrategy(
-        std::unique_ptr<EntityUpdateStrategy> updateStrategy) final {
-    m_updateStrategy = updateStrategy;
+        std::unique_ptr<EntityUpdateStrategy> updateStrategy) {
+    m_updateStrategy = std::move(updateStrategy);
 }
 
 void Entity::setMovementStrategy(
-        std::unique_ptr<EntityMovementStrategy> movementStrategy) final {
-    m_movementStrategy = movementStrategy;
+        std::unique_ptr<EntityMovementStrategy> movementStrategy) {
+    m_movementStrategy = std::move(movementStrategy);
 }
 
-void Entity::performAction(EntityAction action, Polar::Coordinates coord) {
+void Entity::performAction(EntityAction action, Polar::Coordinate<double> coordinate) {
     switch(action) {
-        case MOVEMENT : {
-            m_movementStrategy.move(coord);
+        case EntityAction::MOVEMENT : {
+            m_movementStrategy->move(coordinate);
+            break;
         }
         default:
             throw std::domain_error("Entity does not implement requested action");

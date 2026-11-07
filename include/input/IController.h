@@ -6,8 +6,8 @@
 
 class IController {
  public:
-    default ~IController() = default;
-    virtual void handleEvent(SDL_Event &event);
+    virtual ~IController() = default;
+    virtual void handleEvent(SDL_Event &event) = 0;
  protected:
     IController() = default;
 };

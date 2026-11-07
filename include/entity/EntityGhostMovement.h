@@ -4,12 +4,12 @@
 
 #include "EntityMovementStrategy.h"
 #include "Entity.h"
-#include "Coordinate.h"
+#include "Coordinates.h"
 
 class EntityGhostMovement : public EntityMovementStrategy {
  public:
     EntityGhostMovement(Entity &entity);
-    void move(Polar::Coordinate coordinate) override;
+    void move(Polar::Coordinate<double> coordinate) override;
  private:
     Entity &m_entity;
 };

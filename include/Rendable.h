@@ -3,9 +3,10 @@
 #define  RENDABLE_H
 
 class Rendable {
-    virtual void render();
+ public:
+    virtual void render() = 0;
+    virtual ~Rendable() = default;
  protected:
     Rendable() = default;
 };
-
 #endif  //  RENDABLE_H

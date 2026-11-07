@@ -2,12 +2,14 @@
 #ifndef  KEYBOARD_H
 #define  KEYBOARD_H
 
+#include "IController.h"
+
 #include <SDL2/SDL.h>
 
 #include <array>
 #include <cstdint>
 
-using KeySize = std::int32_t;
+static constexpr std::int32_t KeySize {INT32_MAX};
 
 namespace Input {
 class Keyboard : public IController {

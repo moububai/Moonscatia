@@ -8,11 +8,11 @@ Keyboard::Keyboard() :
 {}
 
 void Keyboard::handleEvent(SDL_Event &event) {
-    if (event.type == sdl_keydown) {
+    if (event.type == SDL_KEYDOWN) {
         m_keys.at(event.key.keysym.scancode) = true;
     }
 
-    if (event.type == sdl_keyup) {
+    if (event.type == SDL_KEYUP) {
         m_keys.at(event.key.keysym.scancode) = false;
     }
 }

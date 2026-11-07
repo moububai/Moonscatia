@@ -24,11 +24,11 @@ class InputHandler {
     InputHandler(const InputHandler&) = delete;
     InputHandler &operator=(const InputHandler&) = delete;
     InputHandler(InputHandler&&) = delete;
-    InputHanlder &operator=(InputHandler&&) = delete;
+    InputHandler &operator=(InputHandler&&) = delete;
 
-    void setCommand(const SDL_KeyCode key, const ICommand *command);
-    void removeCommand(const SDL_KeyCode key, const ICommand *command);
-    void processInput(const Keyboard &keyboard);
+    void setCommand(const SDL_KeyCode key, ICommand * const command);
+    void removeCommand(const SDL_KeyCode key, ICommand * const command);
+    void processInput(const Input::Keyboard &keyboard);
  private:
     std::unordered_map<SDL_KeyCode, std::set<ICommand*>> m_inputCommands;
 };

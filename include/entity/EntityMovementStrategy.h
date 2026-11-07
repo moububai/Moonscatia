@@ -6,8 +6,8 @@
 
 class EntityMovementStrategy {
  public:
-    virtual void move(Polar::Coordintes coordinate) = 0;
-    virtual ~EntityMovementStrategty() = default;
+    virtual void move(Polar::Coordinate<double> coordinate) = 0;
+    virtual ~EntityMovementStrategy() = default;
  protected:
     EntityMovementStrategy() = default;
 };

@@ -4,6 +4,7 @@
 
 #include <cstdio>
 #include <cmath>
+#include <cstdint>
 #include <array>
 
 namespace Cartesian {
@@ -19,7 +20,7 @@ using Vector = std::array<T, N>;
 
 //  Refactor later to properly handle bigger numbers if needed
 template <typename T, std::size_t N>
-T distance(const Vector<T, N> &start, const Vector2D<T, N> &end) {
+T distance(const Vector<T, N> &start, const Vector<T, N> &end) {
     T answer{};
     for (auto i = 0; i < N; ++i) {
         answer += std::pow(2, end[i] - start[i]);
@@ -32,20 +33,20 @@ T distance(const Vector<T, N> &start, const Vector2D<T, N> &end) {
 
 //  Need translation between Cartesian and Polar
 namespace Polar {
-template <typename T, std::size_t N = 2>
-struct Coordinte {
+template <typename T>
+struct Coordinate {
     double angle{};
-    std::array<T, N> distance{};
+    T distance{};
 };
 }
 
 //  Only defined for N = 2, change later
 template <typename T, std::size_t N = 2>
-Cartseian::Vector<T, N> PolarToCartesian(Polar::Coordinate coordinate) {
+Cartesian::Vector<T, N> PolarToCartesian(Polar::Coordinate<T> coordinate) {
     Cartesian::Vector<T, N> vec{};
 
-    vec.at(Cartesian::X) = r * std::cos(coordinates.angle);
-    vec.at(Cartesian::Y) = r * std::sin(coordinates.angle);
+    vec.at(Cartesian::X) = coordinate.distance * std::cos(coordinate.angle);
+    vec.at(Cartesian::Y) = coordinate.distance * std::sin(coordinate.angle);
     return vec;
 }
 
@@ -59,5 +60,4 @@ Cartesian::Vector<T, N> addCartesian(const Cartesian::Vector<T, N> &left,
     }
     return vec;
 }
-
 #endif  //  COORDINATES_H

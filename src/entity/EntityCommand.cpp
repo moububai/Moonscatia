@@ -11,6 +11,6 @@ void EntityCommand::execute() {
     m_entity.performAction(m_action);
 }
 
-void EntityCommand::execute(Polar::Coordinate coordinate) {
-    m_entity.peformAction(m_action, coordinate);
+void EntityCommand::execute(Polar::Coordinate<double> coordinate) {
+    m_entity.performAction(m_action, coordinate);
 }

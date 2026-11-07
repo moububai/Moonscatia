@@ -4,7 +4,7 @@
 
 #include "EntityMovementStrategy.h"
 #include "EntityUpdateStrategy.h"
-#include "Rendable"
+#include "Rendable.h"
 #include "Updatable.h"
 #include "EntityAction.h"
 
@@ -17,18 +17,21 @@
 class Entity : public Updatable, public Rendable {
   public:
     virtual ~Entity() = default;
-    void update() override final;
-    void render() override final;
+    void update() override;
+    void render() override;
+
+    const Cartesian::Vector<double, 3> &getPosition() const;
+    void setPosition(const Cartesian::Vector<double, 3> &position);
 
     void setUpdateStrategy(
-        std::unique_ptr<EntityUpdateStrategy> updateStrategy) final;
+        std::unique_ptr<EntityUpdateStrategy> updateStrategy);
     void setMovementStrategy(
-        std::unique_ptr<EntityMovementStrategy> movementStrategy) final;
+        std::unique_ptr<EntityMovementStrategy> movementStrategy);
 
-    void performAction(EntityAction action, Polar::Coordinates coord = 0) final;
+    void performAction(EntityAction action, Polar::Coordinate<double> coord = {});
   protected:
     Entity(std::unique_ptr<EntityUpdateStrategy> updateStrategy,
-            std::unique_ptr<EntityMovementStrategy> movementStrategy) = default;
+            std::unique_ptr<EntityMovementStrategy> movementStrategy);
 
   private:
     Cartesian::Vector<double, 3> m_position{};

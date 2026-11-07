@@ -9,7 +9,7 @@ static constexpr Utils::Driver::Milliseconds s_timePerUpdate{100};
 DriverLoop::DriverLoop(SDL_EventType exitCondition) :
         m_ifLooping{false},
         m_controller{new Input::Keyboard{}},
-        m_inputHanlder{}
+        m_inputHandler{},
         m_exitCondition{exitCondition},
         m_userEvents{},
         m_updatables{},
@@ -27,7 +27,7 @@ void DriverLoop::addWindow(View::Window *window) {
 void DriverLoop::loop() {
     using namespace Utils::Driver;
 
-    m_ifInLoop = true;
+    m_ifLooping = true;
     Milliseconds previousTime{SDL_GetTicks64()};
     Milliseconds lag{};
 
@@ -62,8 +62,8 @@ void DriverLoop::processInput() {
 }
 
 void DriverLoop::update() {
-    for (auto &updatableEntity : m_updatableEntities) {
-        updatableEntity->update();
+    for (auto &updatable : m_updatables) {
+        updatable->update();
     }
 }
 
