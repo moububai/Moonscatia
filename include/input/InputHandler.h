@@ -9,6 +9,7 @@
 #include <set>
 #include <vector>
 #include <memory>
+#include <utility>
 
 /**
  *
@@ -26,10 +27,12 @@ class InputHandler {
     InputHandler(InputHandler&&) = delete;
     InputHandler &operator=(InputHandler&&) = delete;
 
-    void setCommand(const SDL_KeyCode key, ICommand * const command);
-    void removeCommand(const SDL_KeyCode key, ICommand * const command);
+    void setCommand(const SDL_Scancode key, std::unique_ptr<ICommand> command);
+    void removeCommand(const SDL_Scancode key, ICommand *command);
     void processInput(const Input::Keyboard &keyboard);
+
+    const std::vector<ICommand*> getCommands(const SDL_Scancode key); 
  private:
-    std::unordered_map<SDL_KeyCode, std::set<ICommand*>> m_inputCommands;
+    std::unordered_map<SDL_Scancode, std::set<std::unique_ptr<ICommand>>> m_inputCommands;
 };
 #endif  //  INPUT_HANDLER_H

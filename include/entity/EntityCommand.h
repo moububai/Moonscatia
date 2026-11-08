@@ -9,12 +9,13 @@
 
 class EntityCommand : public ICommand {
  public:
-    EntityCommand(EntityAction action, Entity &entity);
+    EntityCommand(EntityAction action, Entity &entity, 
+            Polar::Coordinate<double> coordinate = {});
 
     void execute() override;
-    void execute(Polar::Coordinate<double> coordinate) override;
  private:
     Entity &m_entity;
     EntityAction m_action;
+    Polar::Coordinate<double> m_coordinate{};
 };
 #endif  //  ENTITY_COMMAND_H

@@ -10,6 +10,7 @@ Driver::Driver() :
         m_window{},
         m_loop{new DriverLoop(SDL_QUIT)} {
     m_loop->addWindow(&m_window);
+    m_loop->addEntity(&m_testPlayer);
 }
 
 void Driver::start() {

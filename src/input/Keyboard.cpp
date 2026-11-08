@@ -17,7 +17,7 @@ void Keyboard::handleEvent(SDL_Event &event) {
     }
 }
 
-bool Keyboard::keyPressed(SDL_KeyCode key) const {
+bool Keyboard::keyPressed(SDL_Scancode key) const {
     return m_keys.at(key);
 }
 }

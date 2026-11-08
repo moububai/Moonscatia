@@ -21,7 +21,7 @@ class Keyboard : public IController {
     Keyboard& operator=(Keyboard&&) = delete;
 
     void handleEvent(SDL_Event &event) override ;
-    bool keyPressed(SDL_KeyCode key) const;
+    bool keyPressed(SDL_Scancode key) const;
  private:
     std::array<bool, KeySize> m_keys;
 };

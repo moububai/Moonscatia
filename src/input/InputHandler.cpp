@@ -2,16 +2,22 @@
 
 #include "InputHandler.h"
 
-void InputHandler::setCommand(const SDL_KeyCode key, ICommand * const command) {
-    m_inputCommands[key].insert(command);
+void InputHandler::setCommand(const SDL_Scancode key, std::unique_ptr<ICommand> command) {
+    m_inputCommands[key].insert(std::move(command));
 }
 
-void InputHandler::removeCommand(const SDL_KeyCode key, ICommand * const command) {
-    if (!m_inputCommands.contains(key) || !m_inputCommands[key].contains(command)) {
+void InputHandler::removeCommand(const SDL_Scancode key, ICommand *removedCommand) {
+    if (!m_inputCommands.contains(key)) {
         return;
     }
-
-    m_inputCommands[key].erase(command);
+    for (auto iter = m_inputCommands.at(key).begin();
+            iter != m_inputCommands.at(key).end();
+            ++iter) {
+        if ((*iter).get() == removedCommand) {
+            m_inputCommands.at(key).erase(iter);
+            break;
+        }
+    }
 }
 
 void InputHandler::processInput(const Input::Keyboard &keyboard) {
@@ -26,4 +32,15 @@ void InputHandler::processInput(const Input::Keyboard &keyboard) {
     }
 }
 
+const std::vector<ICommand*> InputHandler::getCommands(const SDL_Scancode key) {
+    std::vector<ICommand*> commands;
+    if (!m_inputCommands.contains(key)) {
+        return commands;
+    }
 
+    for (auto &command : m_inputCommands.at(key)) {
+        commands.push_back(command.get());
+    }
+
+    return commands;
+}

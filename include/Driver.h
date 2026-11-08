@@ -5,6 +5,7 @@
 #include "Window.h"
 #include "IGameLoop.h"
 #include "DriverLoop.h"
+#include "Player.h"
 
 class Driver {
  public:
@@ -13,5 +14,6 @@ class Driver {
  private:
     View::Window m_window;
     std::unique_ptr<IGameLoop> m_loop;
+    Player m_testPlayer;
 };
 #endif  //  DRIVER_H

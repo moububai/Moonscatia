@@ -4,7 +4,7 @@
 
 #include "EntityUpdateStrategy.h"
 
-class EntityNothingUpdate() : public EntityUpdateStrategy {
+class EntityNothingUpdate : public EntityUpdateStrategy {
  public:
     EntityNothingUpdate() = default;
     void update() override {};

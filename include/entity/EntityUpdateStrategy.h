@@ -7,6 +7,6 @@ class EntityUpdateStrategy {
     virtual void update() = 0;
     virtual ~EntityUpdateStrategy() = default;
  protected:
-    EntityUpdateStrategy();
+    EntityUpdateStrategy() = default;
 };
 #endif  //  ENTITY_UPDATE_STRATEGY_H

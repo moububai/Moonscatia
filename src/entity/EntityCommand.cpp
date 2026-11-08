@@ -2,15 +2,13 @@
 
 #include "EntityCommand.h"
 
-EntityCommand::EntityCommand(EntityAction action, Entity &entity) :
+EntityCommand::EntityCommand(EntityAction action, Entity &entity, 
+        Polar::Coordinate<double> coordinate) :
         m_entity{entity},
-        m_action{action}
+        m_action{action},
+        m_coordinate{coordinate}
 {}
 
 void EntityCommand::execute() {
-    m_entity.performAction(m_action);
-}
-
-void EntityCommand::execute(Polar::Coordinate<double> coordinate) {
-    m_entity.performAction(m_action, coordinate);
+    m_entity.performAction(m_action, m_coordinate);
 }

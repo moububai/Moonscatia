@@ -1,6 +1,7 @@
 //  Copyright 2026 Moububai
 
 #include "DriverLoop.h"
+#include "EntityCommand.h"
 
 #include <stdexcept>
 
@@ -23,6 +24,25 @@ void DriverLoop::addController(std::shared_ptr<IController> controller) {
 void DriverLoop::addWindow(View::Window *window) {
     m_window = window;
 }
+
+//  May abstract later to scene?
+//  Currently testing the ability to add commands to an entity
+void DriverLoop::addEntity(Entity *entity) {
+    m_entities.push_front(entity);
+    m_updatables.push_front(entity);
+    m_rendables.push_front(entity);
+
+    static bool test_ifControllable{true};
+
+    if (test_ifControllable) {
+        test_ifControllable = false;
+        auto command = std::make_unique<EntityCommand>(
+                EntityAction::MOVEMENT, *entity,
+                Polar::Coordinate<double>(90.0, 1));
+        m_inputHandler.setCommand(SDL_SCANCODE_W, std::move(command));
+    }
+}
+
 
 void DriverLoop::loop() {
     using namespace Utils::Driver;

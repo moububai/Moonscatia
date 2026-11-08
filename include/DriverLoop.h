@@ -7,6 +7,7 @@
 #include "Updatable.h"
 #include "IController.h"
 #include "Keyboard.h"
+#include "Entity.h"
 
 #include <SDL2/SDL.h>
 
@@ -45,9 +46,11 @@ class DriverLoop : public IGameLoop {
 
     void addController(std::shared_ptr<IController> controller) override;
     void addWindow(View::Window *window) override;
-    void addUpdatableEntity(Updatable *entitiy) override {};
-    void addRendableEntity(Rendable *entity) override {};
+    //  Change to updatable and rendable
+    void addUpdatable(Updatable *entitiy) override {};
+    void addRendable(Rendable *entity) override {};
 
+    void addEntity(Entity *entity) override;
     void loop() override;
  protected:
     void processInput() override;
@@ -60,6 +63,7 @@ class DriverLoop : public IGameLoop {
     InputHandler m_inputHandler{};
     SDL_EventType m_exitCondition{};
     SDL_Event m_userEvents{};
+    std::forward_list<Entity*> m_entities;
     std::forward_list<Updatable*> m_updatables;
     std::forward_list<Rendable*> m_rendables;
 };

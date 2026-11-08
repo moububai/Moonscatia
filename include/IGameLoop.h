@@ -6,6 +6,7 @@
 #include "IController.h"
 #include "Rendable.h"
 #include "Window.h"
+#include "Entity.h"
 
 #include <cstdint>
 #include <memory>
@@ -14,8 +15,9 @@ class IGameLoop {
  public:
     virtual void addWindow(View::Window *window) = 0;
     virtual void addController(std::shared_ptr<IController> controller) = 0;
-    virtual void addUpdatableEntity(Updatable *entitiy) = 0;
-    virtual void addRendableEntity(Rendable *entity) = 0;
+    virtual void addUpdatable(Updatable *updatable) = 0;
+    virtual void addRendable(Rendable *rendable) = 0;
+    virtual void addEntity(Entity *entity) = 0;
     virtual void loop() = 0;
     virtual ~IGameLoop() = default;
  protected:
