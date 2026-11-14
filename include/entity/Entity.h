@@ -7,6 +7,7 @@
 #include "Rendable.h"
 #include "Updatable.h"
 #include "EntityAction.h"
+#include "SpriteMap.h"
 
 #include <memory>
 
@@ -18,7 +19,7 @@ class Entity : public Updatable, public Rendable {
   public:
     virtual ~Entity() = default;
     void update() override;
-    void render() override;
+    void render(SDL_Renderer *renderer) override;
 
     const Cartesian::Vector<double, 3> &getPosition() const;
     void setPosition(const Cartesian::Vector<double, 3> &position);
@@ -37,5 +38,6 @@ class Entity : public Updatable, public Rendable {
     Cartesian::Vector<double, 3> m_position{};
     std::unique_ptr<EntityUpdateStrategy> m_updateStrategy{};
     std::unique_ptr<EntityMovementStrategy> m_movementStrategy{};
+    SpriteMap m_sprite{100, 300};
 };
 #endif //  ENTITY_H

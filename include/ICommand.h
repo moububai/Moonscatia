@@ -10,7 +10,6 @@
 class ICommand {
  public:
     virtual void execute() = 0;
-    virtual void execute(Polar::Coordinate<double> coordinate) = 0;
     virtual ~ICommand() = default;
  protected:
     ICommand() = default;

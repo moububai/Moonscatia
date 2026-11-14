@@ -25,6 +25,10 @@ void DriverLoop::addWindow(View::Window *window) {
     m_window = window;
 }
 
+void DriverLoop::addRendable(Rendable *entity) {
+    m_rendables.push_front(entity);
+}
+
 //  May abstract later to scene?
 //  Currently testing the ability to add commands to an entity
 void DriverLoop::addEntity(Entity *entity) {
@@ -39,7 +43,19 @@ void DriverLoop::addEntity(Entity *entity) {
         auto command = std::make_unique<EntityCommand>(
                 EntityAction::MOVEMENT, *entity,
                 Polar::Coordinate<double>(90.0, 1));
-        m_inputHandler.setCommand(SDL_SCANCODE_W, std::move(command));
+        auto commandRight = std::make_unique<EntityCommand>(
+                EntityAction::MOVEMENT, *entity,
+                Polar::Coordinate<double>(0.0, 1));
+        auto commandLeft = std::make_unique<EntityCommand>(
+                EntityAction::MOVEMENT, *entity,
+                Polar::Coordinate<double>(180.0, 1));
+        auto commandUp = std::make_unique<EntityCommand>(
+                EntityAction::MOVEMENT, *entity,
+                Polar::Coordinate<double>(270.0, 1));
+        m_inputHandler.setCommand(SDL_SCANCODE_D, std::move(commandRight));
+        m_inputHandler.setCommand(SDL_SCANCODE_S, std::move(command));
+        m_inputHandler.setCommand(SDL_SCANCODE_A, std::move(commandLeft));
+        m_inputHandler.setCommand(SDL_SCANCODE_W, std::move(commandUp));
     }
 }
 
@@ -96,6 +112,10 @@ void DriverLoop::render(const std::uint64_t frameDistance) {
     if (SDL_RenderClear(m_window->getRenderer()) < 0) {
         throw std::logic_error(std::format("Call to clear renderer failed with error :\t{}",
                 SDL_GetError()));
+    }
+
+    for (auto &rendable : m_rendables) {
+        rendable->render(m_window->getRenderer());
     }
 
     SDL_RenderPresent(m_window->getRenderer());

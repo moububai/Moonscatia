@@ -4,7 +4,7 @@
 
 //  Later, change this to read speed from file
 //  No reason to over complicate distance because no physics is being applied
-static constexpr double s_speed{40.0};
+static constexpr double s_speed{4.0};
 
 EntityGhostMovement::EntityGhostMovement(Entity &entity) :
         m_entity{entity}

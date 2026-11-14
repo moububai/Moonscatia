@@ -48,7 +48,7 @@ class DriverLoop : public IGameLoop {
     void addWindow(View::Window *window) override;
     //  Change to updatable and rendable
     void addUpdatable(Updatable *entitiy) override {};
-    void addRendable(Rendable *entity) override {};
+    void addRendable(Rendable *entity) override;
 
     void addEntity(Entity *entity) override;
     void loop() override;

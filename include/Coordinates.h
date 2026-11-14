@@ -6,6 +6,8 @@
 #include <cmath>
 #include <cstdint>
 #include <array>
+#include <numbers>
+#include <iostream>
 
 namespace Cartesian {
 enum Axis : std::size_t {
@@ -45,8 +47,11 @@ template <typename T, std::size_t N = 2>
 Cartesian::Vector<T, N> PolarToCartesian(Polar::Coordinate<T> coordinate) {
     Cartesian::Vector<T, N> vec{};
 
-    vec.at(Cartesian::X) = coordinate.distance * std::cos(coordinate.angle);
-    vec.at(Cartesian::Y) = coordinate.distance * std::sin(coordinate.angle);
+
+    vec.at(Cartesian::X) = coordinate.distance * 
+            std::cos(coordinate.angle * std::numbers::pi / 180.0);
+    vec.at(Cartesian::Y) = coordinate.distance *
+            std::sin(coordinate.angle * std::numbers::pi / 180.0);
     return vec;
 }
 

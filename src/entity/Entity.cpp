@@ -14,7 +14,10 @@ void Entity::update() {
     m_updateStrategy->update();
 }
 
-void Entity::render() {}
+void Entity::render(SDL_Renderer *renderer) {
+    m_sprite.setPosition(m_position.at(Cartesian::X), m_position.at(Cartesian::Y));
+    m_sprite.drawSprite(renderer);
+}
 
 const Cartesian::Vector<double, 3> &Entity::getPosition() const {
     return m_position;
