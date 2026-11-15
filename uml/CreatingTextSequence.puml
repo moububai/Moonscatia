@@ -1,0 +1,38 @@
+@startuml
+header Moonscatia
+title Creating Text
+
+autonumber "<b>[00]"
+
+actor Player
+
+participant "__:driver__" as driver
+participant "__:driverLoop__" as driverLoop
+participant "__:scene__" as scene
+participant "__:fontRecord__" as fontRecord
+participant "__:font__" as font
+participant "__:textBuilder__" as textBuilder
+participant "__:text__" as text
+
+Player --> driver : Initaites Driver
+driver --> driverLoop : Start Gameplay Loop
+driverLoop --> scene : loadScene()
+
+group Loading Text
+scene --> fontRecord : loadFont(fontname)
+fontRecord --> font : createFont()
+return  font
+scene --> textBuilder : createText()
+textBuilder --> fontRecord : getFont()
+return font
+textBuilder --> text : new text
+return text
+textBuilder --> scene : text
+
+end
+scene --> driverLoop : render
+driverLoop --> driverLoop : use text as needed
+driverLoop --> driver : done
+driver --> Player : Close game
+
+@enduml

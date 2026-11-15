@@ -1,5 +1,5 @@
 @startuml
-header Moonvania
+header Moonscatia
 title Class Diagram
 left to right direction
 
@@ -7,6 +7,9 @@ left to right direction
 ' Seperate into namespaces
 ' Work on Sequence Diagram for IController Input next
 ' Fill in class methods before sequence diagram
+' May add adapter class to change where (0,0) is located
+
+' Scene class is needed for entities, text, etc
 
 enum EntityAction << Class >> {
  +MOVE
@@ -141,6 +144,51 @@ class Window {
  -m_window : unique_ptr<SDL_Window>
  -m_renderer : unique_ptr<SDL_Renderer>
 }
+
+class Font {
+ +Font(pathname : std::string)
+ +getFont() : TTF_Font*
+ -m_font : std::shared_ptr<TTF_Font>
+}
+
+class Text {
+ +Text(text : std::string, font : TTF_Font*, color : SDL_Color, size : std::int32_t)
+ +render(renderer : SDL_Renderer*) : void
+ +setPosition(x : std::int32_t, y : std::int32_t) : void
+ +getTexture() : SDL_Texture*
+ -m_text : std::unique_ptr<SDL_Texture>
+}
+
+class TextBuilder {
+ +TextBuilder()
+ +reset() : void
+ +setFont(font : TTF_Font*) : TextBuilder&
+ +setText(text : std::string) : TextBuilder&
+ +setColor(color : SDL_Color) : TextBuilder&
+ +setPosition(x : std::int32_t, y : std::int32_t) : TextBuilder&
+ +setFontSize(fontSize : std::int32_t) : TextBuilder&
+ +getText() : Text
+ -m_font : TTF_Font*
+ -m_text : std::string
+ -m_color : SDL_Color
+ -m_fontSize : std::int32_t
+ -m_positionX : std::int32_t
+ -m_positionY : std::int32_t
+}
+
+class FontRecord {
+ +{static} getInstance() : FontRecord& 
+ #FontRecord
+ +loadFont(pathname : std::string) : void
+ +getFont(fontName : std::string) : TTF_Font*
+ -m_fonts : std::list<TTF_Font>
+ -m_fontPosition : std::unordered_map<TTF_Font>
+}
+
+Text o-- Font : has
+Text ..|> Rendable : implements
+TextBuilder --> Text : uses
+TextBuilder --> FontRecord : uses
 
 DriverLoop ..|> IGameLoop : Implements
 
