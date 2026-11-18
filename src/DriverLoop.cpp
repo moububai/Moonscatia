@@ -2,6 +2,9 @@
 
 #include "DriverLoop.h"
 #include "EntityCommand.h"
+#include "Text.h"
+#include "FontRecord.h"
+#include "TextBuilder.h"
 
 #include <stdexcept>
 
@@ -63,6 +66,19 @@ void DriverLoop::addEntity(Entity *entity) {
 void DriverLoop::loop() {
     using namespace Utils::Driver;
 
+    decltype(auto) fontRecord = FontRecord::getInstance();
+    fontRecord.loadFont("./resources/NotoSans-VariableFont_wdth,wght.ttf");
+    decltype(auto) font = fontRecord.getFont("NotoSans-VariableFont_wdth,wght.ttf", 24);
+
+    TextBuilder textBuilder;
+
+    auto text = textBuilder.setFont(font)
+            .setColor(SDL_Color(0, 0, 0, 255))
+            .setFontSize(24)
+            .setText("Testing Displaying Text")
+            .getText(m_window->getRenderer());
+
+    addRendable(&text);
     m_ifLooping = true;
     Milliseconds previousTime{SDL_GetTicks64()};
     Milliseconds lag{};

@@ -8,13 +8,13 @@
 Font::Font(const std::string &pathname) :
     m_pathname{pathname} {}
 
-TTF_Font *getFont(const std::int32_t size) {
-    if (map.contains(size)) {
-        return map.at(size);
+TTF_Font *Font::getFont(const std::int32_t size) {
+    if (m_fonts.contains(size)) {
+        return m_fonts.at(size).get();
     }
 
-    auto font = std::make_unique<TTF_Font, decltype(TextUtils::fontDeleter)>
-            (TTF_OpenFont(m_pathname, size));
+    auto font = std::unique_ptr<TTF_Font, decltype(TextUtils::fontDeleter)>
+            (TTF_OpenFont(m_pathname.c_str(), size));
 
     if (!font) {
         throw std::runtime_error(std::format("Font failed to load : {}\n"

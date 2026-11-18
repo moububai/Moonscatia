@@ -4,9 +4,11 @@
 
 #include "Font.h"
 
-#include <unordered_set>
+#include <unordered_map>
 #include <list>
 #include <string>
+#include <vector>
+#include <cstdint>
 
 #include <SDL2/SDL_ttf.h>
 
@@ -14,7 +16,7 @@ class FontRecord {
  public:
     static FontRecord &getInstance();
     void loadFont(const std::string &pathname);
-    TTF_Font *getFont(const std::string &fontname);
+    TTF_Font *getFont(const std::string &fontname, const std::int32_t size);
 
     FontRecord(const FontRecord&) = delete;
     FontRecord& operator=(const FontRecord&) = delete;

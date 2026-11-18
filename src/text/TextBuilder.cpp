@@ -2,7 +2,7 @@
 
 #include "TextBuilder.h"
 
-static constexpr SDL_Color s_resetColorBlack{255, 255, 255, 255};
+static constexpr SDL_Color s_resetColorBlack{0, 0, 0, 255};
 
 void TextBuilder::reset() {
     m_positionX = 0;

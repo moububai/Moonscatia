@@ -5,20 +5,21 @@
 #include "Font.h"
 #include "Rendable.h"
 
-#include <string_view>
+#include <string>
 #include <cstddef>
 #include <cstdint>
 
 #include <SDL2/SDL.h>
+#include <SDL2/SDL_ttf.h>
 
 namespace TextUtils {
-auto textureDeleter = [] (SDL_Texture *texture) {
+inline auto textureDeleter = [] (SDL_Texture *texture) {
     if (texture) {
         SDL_DestroyTexture(texture);
     }
 };
 
-auto surfaceDelter = [] (SDL_Surface *surface) {
+inline auto surfaceDelter = [] (SDL_Surface *surface) {
     if (surface) {
         SDL_FreeSurface(surface);
     }
@@ -32,7 +33,7 @@ enum SdlErrorCode : std::int32_t {
 
 class Text : public Rendable {
  public:
-    Text(std::string_view text, TTF_Font *font, SDL_Color color,
+    Text(const std::string &text, TTF_Font *font, SDL_Color color,
             std::size_t size, SDL_Renderer *renderer);
     void render(SDL_Renderer *renderer) override;
     void setPosition(std::int32_t x, std::int32_t y);

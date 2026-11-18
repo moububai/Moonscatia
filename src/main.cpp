@@ -4,16 +4,23 @@
 
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>
+#include <SDL2/SDL_ttf.h>
+
+enum SdlSignals : int{
+    SUCCESS = 0,
+    FAILURE = 1,
+};
 
 //  Change later
 static void initalizeSDL();
-
+static void finalizeSDL();
 
 int main() {
     initalizeSDL();
     Driver driver;
 
     driver.start();
+    finalizeSDL();
     return 0;
 }
 
@@ -33,5 +40,14 @@ static void initalizeSDL() {
         throw std::logic_error(std::string("Graphics :\tFailed to set"
                     " IMG_INIT\n\t") + SDL_GetError());
     }
+
+    if (TTF_Init() == FAILURE) {
+        throw std::logic_error("Failed to initalize TTF");
+    }
 }
 
+static void finalizeSDL() {
+    TTF_Quit();
+    IMG_Quit();
+    SDL_Quit();
+}
