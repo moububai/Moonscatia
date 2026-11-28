@@ -1,0 +1,31 @@
+@startuml
+header Moonscatia
+title Creating Sound/Music
+
+autonumber "<b>[00]"
+
+actor Player
+
+participant "__:driver__" as driver
+participant "__:driverLoop__" as driverLoop
+participant "__:scene__" as scene
+participant "__:soundRecord__" as soundRecord
+participant "__:musicRecord__" as musicRecord
+
+Player --> driver : Initaites Driver
+driver --> driverLoop : Start Gameplay Loop
+driverLoop --> scene : loadScene()
+
+group Loading Sound
+scene --> soundRecord : loadSound(soundName)
+scene --> musicRecord : loadMusic(musicName)
+musicRecord --> scene : play(musicName)
+soundRecord --> scene : getSound(soundName)
+end
+
+scene --> driverLoop : changeScene()
+driverLoop --> driverLoop : load next scene
+driverLoop --> driver : done
+driver --> Player : Close game
+
+@enduml

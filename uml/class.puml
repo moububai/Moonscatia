@@ -178,11 +178,28 @@ class TextBuilder {
 
 class FontRecord {
  +{static} getInstance() : FontRecord& 
- #FontRecord
+ #FontRecord()
  +loadFont(pathname : std::string) : void
  +getFont(fontName : std::string) : TTF_Font*
  -m_fonts : std::list<TTF_Font>
  -m_fontPosition : std::unordered_map<TTF_Font>
+}
+
+class SoundRecord {
+ +{static} getInstance() : SoundRecord&
+ -SoundRecord(soundName : T&&) : void
+ +loadSound(soundName : T&&) : void
+ +getSound(soundName : const std::string&) : Mix_Chunk*
+ -m_sounds : std::map<std::string, std::unique_ptr<Mix_Chunk>>
+}
+
+class MusicRecord {
+ + {static} getInstance() : MusicRecord&
+ - MusicRecord()
+ + play(songname : T&&) : void
+ + load(songname : T&&) : void
+ + getCurrentMusic() : Mix_Music*
+ -m_music : std::map<std::string, std::unique_ptr<Mix_Music>>
 }
 
 Text o-- Font : has
