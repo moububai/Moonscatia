@@ -26,8 +26,8 @@ namespace Audio {
 class SoundRecord {
  public:
     static SoundRecord &getInstance();
-    void load(const T &soundName);
-    Mix_Chunk *get(const T &soundName);
+    void load(const std::string &soundName);
+    Mix_Chunk *getSound(const std::string &soundName);
 
     SoundRecord(const SoundRecord&) = delete;
     SoundRecord &operator=(const SoundRecord&) = delete;
@@ -36,7 +36,7 @@ class SoundRecord {
  private:
     SoundRecord() = default;
     std::map<std::string, std::unique_ptr<Mix_Chunk, 
-            AudioUtils::MixChunkDeleter>> m_sounds;
+            decltype(AudioUtils::MixChunkDeleter)>> m_sounds;
 };
 }
 #endif  //  SOUND_RECORD_H
