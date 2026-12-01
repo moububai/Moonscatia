@@ -16,19 +16,18 @@ void SoundRecord::load(const std::string &soundName) {
         return;
     }
 
-    std::unique_ptr<Mix_Chunk, decltype(AudioUtils::MixChunkDeleter)> loadedSound;
-
-    loadedSound = Mix_LoadWAV(soundName.c_str());
+    std::unique_ptr<Mix_Chunk, decltype(AudioUtils::MixChunkDeleter)>
+            loadedSound(Mix_LoadWAV(soundName.c_str()));
 
     if (!loadedSound) {
         throw std::runtime_error(std::format(
                 "Sound failed to load file : {}\n"
                 "SDL_Error : {}", soundName, Mix_GetError()));
     }
-    m_sounds.emplace({soundName, std::move(loadedSound)});
+    m_sounds.insert({soundName, std::move(loadedSound)});
 }
 
-Mix_Chunk *getSound(const std::string &soundName) {
+Mix_Chunk *SoundRecord::getSound(const std::string &soundName) {
     if (!m_sounds.contains(soundName)) {
         load(soundName);
     }

@@ -1,5 +1,8 @@
 build/
 build/*
 
+resources/music/*
+resources/music/
+
 errors.txt
-Moonvania
+Moonscatia

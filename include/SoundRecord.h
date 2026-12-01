@@ -15,11 +15,11 @@
  */
 
 namespace AudioUtils {
-    auto MixChunkDeleter = [] (Mix_Chunk *soundChunk) {
-        if (soundChunk) {
-            Mix_FreeChunk(soundChunk);
-        }
-    };
+inline auto MixChunkDeleter = [] (Mix_Chunk *soundChunk) {
+    if (soundChunk) {
+        Mix_FreeChunk(soundChunk);
+    }
+};
 }
 
 namespace Audio {

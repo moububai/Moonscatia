@@ -14,6 +14,7 @@
 namespace Audio {
 using Volume = int;
 using Channel = int;
+
 class Sound {
  public:
     Sound(Mix_Chunk *audio, const Volume volume = -1);

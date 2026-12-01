@@ -1,6 +1,7 @@
 //  Copyright 2026 Moububai
 
 #include  "Sound.h"
+#include "MusicRecord.h"
 
 #include <format>
 #include <stdexcept>
@@ -13,7 +14,7 @@ Sound::Sound(Mix_Chunk *audio, const Volume volume) :
 {}
 
 void Sound::setVolume(const Volume volume) {
-    m_volume = volume
+    m_volume = volume;
 }
 
 int Sound::getVolume() const {
@@ -22,14 +23,16 @@ int Sound::getVolume() const {
 
 void Sound::play() {
     if (Mix_VolumeChunk(m_audio, m_volume) == AudioStatus::ERROR) {
-        throw std::runtime_error(std::format());
+        throw std::logic_error(std::format(
+                "Failed to set sound volume, "
+                "SDL_Error : {}", Mix_GetError()));
     }
 
-    if (m_channel = Mix_PlayChannel(m_channel, audio, loops);
+    if (m_channel = Mix_PlayChannel(m_channel, m_audio, 0);
             m_channel == AudioStatus::ERROR) {
         throw std::logic_error(std::format(
-                "Failed to play Audio : {}\n"
-                "SDL_Error : {}", songName, Mix_GetError()));
+                "Failed to play sound, "
+                "SDL_Error : {}", Mix_GetError()));
     }
 }
 

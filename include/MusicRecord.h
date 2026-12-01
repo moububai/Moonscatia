@@ -9,9 +9,11 @@
 #include <memory>
 #include <string>
 #include <string_view>
+#include <stdexcept>
+#include <format>
 
 namespace AudioUtils {
-auto MixMusicDeleter = [] (Mix_Music *music) {
+inline auto MixMusicDeleter = [] (Mix_Music *music) {
     if (music) {
         Mix_FreeMusic(music);
     }
@@ -25,7 +27,7 @@ using Channel = int;
 using Volume = int;
 
 enum AudioStatus {
-    ERROR = -1;
+    ERROR = -1,
 };
 
 class MusicRecord {
@@ -40,8 +42,8 @@ class MusicRecord {
     void setVolume(Volume volume);
     Volume getVolume() const;
     void setPosition(const Second position);
-    const Second getPosition();
-    const Second getDuration();
+    Second getPosition();
+    Second getDuration();
 
     MusicRecord(const MusicRecord&) = delete;
     MusicRecord &operator=(const MusicRecord&) = delete;
@@ -51,9 +53,26 @@ class MusicRecord {
     MusicRecord() = default;
     Volume m_volume{};
     Channel m_channel{-1};
-    string_view m_currentSongTitle{};
     std::map<std::string, std::unique_ptr<Mix_Music,
             decltype(AudioUtils::MixMusicDeleter)>> m_musics;
 };
+
+template <typename T>
+inline void MusicRecord::load(T &&songName) {
+    if (m_musics.contains(songName)) {
+        return;
+    }
+
+    std::unique_ptr<Mix_Music, decltype(AudioUtils::MixMusicDeleter)>
+            loadedMusic(Mix_LoadMUS(songName.c_str()));
+    
+    if (!loadedMusic) {
+        throw std::runtime_error(std::format(
+                "Failed to load Audio : {}\n"
+                "SDL_Errro : {}", songName, Mix_GetError()));
+    }
+
+    m_musics.insert({std::forward<T>(songName), std::move(loadedMusic)});
+}
 }
 #endif  //  MUSIC_RECORD_H

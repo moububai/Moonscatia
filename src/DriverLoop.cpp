@@ -5,6 +5,9 @@
 #include "Text.h"
 #include "FontRecord.h"
 #include "TextBuilder.h"
+#include "MusicRecord.h"
+#include "SoundRecord.h"
+#include "Sound.h"
 
 #include <stdexcept>
 
@@ -77,6 +80,18 @@ void DriverLoop::loop() {
             .setFontSize(24)
             .setText("Testing Displaying Text")
             .getText(m_window->getRenderer());
+    
+    const std::string songName {"./resources/music/Candy.mp3"};
+    decltype(auto) musicRecord = Audio::MusicRecord::getInstance();
+    musicRecord.setVolume(50);
+    musicRecord.load(songName);
+    musicRecord.play(songName, -1);
+    
+    const std::string jumpSound {"./resources/sounds/jump.wav"};
+    decltype(auto) soundRecord = Audio::SoundRecord::getInstance();
+    soundRecord.load(jumpSound);
+    Audio::Sound sound(soundRecord.getSound(jumpSound), 80);
+    sound.play();
 
     addRendable(&text);
     m_ifLooping = true;

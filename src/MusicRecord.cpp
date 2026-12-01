@@ -2,13 +2,10 @@
 
 #include "MusicRecord.h"
 
-#include <format>
-#include <stdexcept>
-
 namespace Audio {
 MusicRecord &MusicRecord::getInstance() {
     static MusicRecord instance;
-    retrun instance;
+    return instance;
 }
 
 void MusicRecord::play(const std::string &songName, int loops) {
@@ -16,7 +13,7 @@ void MusicRecord::play(const std::string &songName, int loops) {
         load(songName);
     }
 
-    if (Mix_PlayChannel(m_channel, m_musics.get(songName).get(),
+    if (Mix_PlayMusic(m_musics.at(songName).get(),
             loops) == AudioStatus::ERROR) {
         throw std::logic_error(std::format(
                 "Failed to play Audio : {}\n"
@@ -24,26 +21,6 @@ void MusicRecord::play(const std::string &songName, int loops) {
     }
 }
 
-//  std::vector::emplace implicitly calls std::forward<Pair>
-template <typename T>
-void MusicRecord::load(T &&songName) {
-    if (m_musics.contains(songName)) {
-        return;
-    }
-
-    std::unique_ptr<Mix_Music, decltype(AudioUtils::MixMusicDeleter)>
-            loadedMusic;
-
-    loadedMusic = Mix_LoadMUS(songName.c_str());
-    
-    if (!loadedMusic) {
-        throw std::runtime_error(std::format(
-                "Failed to load Audio : {}\n"
-                "SDL_Errro : {}", songName, Mix_GetError()));
-    }
-
-    m_musics.emplace({std::forward(songName), std::move(loadedMusic)});
-}
 
 void MusicRecord::setVolume(Volume volume) {
     m_volume = volume;  //  0-128
