@@ -18,7 +18,7 @@ enum EntityAction << Class >> {
 abstract class Entity {
  #Entity(updateStrategy : shared_ptr<EntityUpdateStrategy>, movementStrategy : shared_ptr<EntityMovementStrategy>)
  +update() : void
- +render() : void
+ +render(camera : Camera) : void
  +setUpdateStrategy(updateStrategy : shared_ptr<EntityUpdateStrategy>) : void
  +setMovementStrategy(movementStrategy : shared_ptr<EntityMovementStrategy>) : void
  +performAction(action : EntityAction) : void
@@ -123,7 +123,7 @@ class Driver {
 
 interface Rendable {
  #Rendable() 
- +render() : void
+ +render(camera : Camera) : void
 }
 
 interface Updatable {
@@ -153,7 +153,7 @@ class Font {
 
 class Text {
  +Text(text : std::string, font : TTF_Font*, color : SDL_Color, size : std::int32_t)
- +render(renderer : SDL_Renderer*) : void
+ +render(camera : Camera) : void
  +setPosition(x : std::int32_t, y : std::int32_t) : void
  +getTexture() : SDL_Texture*
  -m_text : std::unique_ptr<SDL_Texture>
@@ -201,6 +201,18 @@ class MusicRecord {
  + getCurrentMusic() : Mix_Music*
  -m_music : std::map<std::string, std::unique_ptr<Mix_Music>>
 }
+
+class Camera {
+ +Camera(viewport : const SDL_Rect, renderer : SDL_Renderer*)
+ +move(direction : Cartesian::Vector<int, 2>) : void
+ +move(direction : Polar::Coordinate<int>) : void
+ +activate() : void
+ +getRenderer() : SDL_Renderer*
+ -m_viewport : SDL_Rect
+ -m_renderer : SDL_Renderer*
+}
+
+Rendable --> Camera : uses
 
 Text o-- Font : has
 Text ..|> Rendable : implements

@@ -8,6 +8,7 @@ actor Player
 
 participant "__:driver__" as driver
 participant "__:driverLoop__" as driverLoop
+participant "__:camera__" as camera
 participant "__:scene__" as scene
 participant "__:fontRecord__" as fontRecord
 participant "__:font__" as font
@@ -30,7 +31,8 @@ return text
 textBuilder --> scene : text
 
 end
-scene --> driverLoop : render
+scene --> camera : render
+scene --> driverLoop : done
 driverLoop --> driverLoop : use text as needed
 driverLoop --> driver : done
 driver --> Player : Close game
