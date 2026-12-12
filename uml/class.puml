@@ -18,7 +18,7 @@ enum EntityAction << Class >> {
 abstract class Entity {
  #Entity(updateStrategy : shared_ptr<EntityUpdateStrategy>, movementStrategy : shared_ptr<EntityMovementStrategy>)
  +update() : void
- +render(camera : Camera) : void
+ +render(visitor : RenderVisitor) : void
  +setUpdateStrategy(updateStrategy : shared_ptr<EntityUpdateStrategy>) : void
  +setMovementStrategy(movementStrategy : shared_ptr<EntityMovementStrategy>) : void
  +performAction(action : EntityAction) : void
@@ -123,7 +123,7 @@ class Driver {
 
 interface Rendable {
  #Rendable() 
- +render(camera : Camera) : void
+ +render(visitor : RenderVisitor) : void
 }
 
 interface Updatable {
@@ -153,7 +153,7 @@ class Font {
 
 class Text {
  +Text(text : std::string, font : TTF_Font*, color : SDL_Color, size : std::int32_t)
- +render(camera : Camera) : void
+ +render(visitor : RenderVisitor) : void
  +setPosition(x : std::int32_t, y : std::int32_t) : void
  +getTexture() : SDL_Texture*
  -m_text : std::unique_ptr<SDL_Texture>
@@ -212,7 +212,27 @@ class Camera {
  -m_renderer : SDL_Renderer*
 }
 
-Rendable --> Camera : uses
+' Visitior should be of what main loops visits when performing updates
+
+interface Visitor {
+ #Visitor()
+ +visit(text : Text) : void
+ +visit(entity : Entity) : void
+}
+
+class RenderVisitor {
+ +RenderVisitor(camera : Camera)
+ +visit(text : Text) : void
+ +visit(entity : Entity) : void
+ +setCamera(camera : Camera) : void
+ -m_camera : Camera
+}
+
+RenderVisitor ..|> Visitor : implements
+
+Camera --* RenderVisitor : has
+
+RenderVisitor --> Rendable : uses
 
 Text o-- Font : has
 Text ..|> Rendable : implements
