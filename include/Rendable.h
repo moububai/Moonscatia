@@ -4,11 +4,20 @@
 
 #include <SDL2/SDL.h>
 
-//  Will need to make a camera object later on
+class RenderVisitor;
+
 class Rendable {
  public:
-    virtual void render(SDL_Renderer *renderer) = 0;
+    virtual void render(RenderVisitor &visitor) = 0;
+    virtual SDL_Texture *getTexture() = 0;
+    virtual SDL_Rect getLocation() = 0;
+    virtual double getAngle() {return 0.0};
     virtual ~Rendable() = default;
+
+    Rendable(const Rendable&) = default;
+    Rendable &opeartor=(const Rendable&) = default;
+    Rendable(Rendable&&) = default;
+    Rendable &operator=(Rendable&&) = default;
  protected:
     Rendable() = default;
 };

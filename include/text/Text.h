@@ -35,9 +35,12 @@ class Text : public Rendable {
  public:
     Text(const std::string &text, TTF_Font *font, SDL_Color color,
             std::size_t size, SDL_Renderer *renderer);
-    void render(SDL_Renderer *renderer) override;
+
+    void render(RenderVisitor &visitor) override;
+    SDL_Texture *getTexture() override;
+    SDL_Rect getLocation() override;
+
     void setPosition(std::int32_t x, std::int32_t y);
-    SDL_Texture *getTexture();
  private:
     std::unique_ptr<SDL_Texture, decltype(TextUtils::textureDeleter)> m_text;
     SDL_Rect m_textLocation;

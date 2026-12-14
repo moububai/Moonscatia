@@ -19,7 +19,10 @@ class Entity : public Updatable, public Rendable {
   public:
     virtual ~Entity() = default;
     void update() override;
-    void render(SDL_Renderer *renderer) override;
+
+    void render(RenderVisitor &visitor) override;
+    SDL_Texture *getTexture() override;
+    SDL_Rect getLocation() override;
 
     const Cartesian::Vector<double, 3> &getPosition() const;
     void setPosition(const Cartesian::Vector<double, 3> &position);

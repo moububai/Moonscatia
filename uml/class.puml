@@ -11,6 +11,8 @@ left to right direction
 
 ' Scene class is needed for entities, text, etc
 
+namespace Character {
+
 enum EntityAction << Class >> {
  +MOVE
 }
@@ -18,7 +20,9 @@ enum EntityAction << Class >> {
 abstract class Entity {
  #Entity(updateStrategy : shared_ptr<EntityUpdateStrategy>, movementStrategy : shared_ptr<EntityMovementStrategy>)
  +update() : void
- +render(visitor : RenderVisitor) : void
+ +render(visitor : RenderVisitor&) : void
+ +getLocation() : SDL_Rect
+ +getTexture() : SDL_Texture*
  +setUpdateStrategy(updateStrategy : shared_ptr<EntityUpdateStrategy>) : void
  +setMovementStrategy(movementStrategy : shared_ptr<EntityMovementStrategy>) : void
  +performAction(action : EntityAction) : void
@@ -47,10 +51,8 @@ class EntityGhostMovement {
  +move(coordinate : Polar::Coords) : void
 }
 
-interface ICommand {
- #ICommand()
- +execute() : void
- +execute(coodinate : Polar::Coords) : void
+class EntityNothingUpdate {
+
 }
 
 class EntityCommand {
@@ -62,6 +64,12 @@ class EntityCommand {
  -m_action : EntityAction
 }
 
+}
+interface ICommand {
+ #ICommand()
+ +execute() : void
+ +execute(coodinate : Polar::Coords) : void
+}
 class InputHandler {
  +InputHandler()
  +setCommand(key : SDL_KeyCode, command : ICommand*)
@@ -121,9 +129,8 @@ class Driver {
  -m_loop : unique_ptr<IGameLoop>
 }
 
-interface Rendable {
- #Rendable() 
- +render(visitor : RenderVisitor) : void
+class Scene {
+
 }
 
 interface Updatable {
@@ -145,6 +152,7 @@ class Window {
  -m_renderer : unique_ptr<SDL_Renderer>
 }
 
+Namespace Words {
 class Font {
  +Font(pathname : std::string)
  +getFont() : TTF_Font*
@@ -153,9 +161,10 @@ class Font {
 
 class Text {
  +Text(text : std::string, font : TTF_Font*, color : SDL_Color, size : std::int32_t)
- +render(visitor : RenderVisitor) : void
- +setPosition(x : std::int32_t, y : std::int32_t) : void
+ +render(visitor : RenderVisitor&) : void
+ +getLocation() : SDL_Rect
  +getTexture() : SDL_Texture*
+ +setPosition(x : std::int32_t, y : std::int32_t) : void
  -m_text : std::unique_ptr<SDL_Texture>
 }
 
@@ -184,6 +193,7 @@ class FontRecord {
  -m_fonts : std::list<TTF_Font>
  -m_fontPosition : std::unordered_map<TTF_Font>
 }
+}
 
 class SoundRecord {
  +{static} getInstance() : SoundRecord&
@@ -202,6 +212,23 @@ class MusicRecord {
  -m_music : std::map<std::string, std::unique_ptr<Mix_Music>>
 }
 
+' Visitior should be of what main loops visits when performing updates
+
+namespace Render {
+interface Visitor {
+ #Visitor()
+ +visit(text : Text) : void
+ +visit(entity : Entity) : void
+}
+
+class RenderVisitor {
+ +RenderVisitor(camera : std::weak_ptr<Camera>)
+ +visit(text : Text&) : void
+ +visit(entity : Entity&) : void
+ +setCamera(camera : std::weak_ptr<Camera>) : void
+ -m_camera : std::weak_ptr<Camera>
+}
+
 class Camera {
  +Camera(viewport : const SDL_Rect, renderer : SDL_Renderer*)
  +move(direction : Cartesian::Vector<int, 2>) : void
@@ -212,21 +239,45 @@ class Camera {
  -m_renderer : SDL_Renderer*
 }
 
-' Visitior should be of what main loops visits when performing updates
-
-interface Visitor {
- #Visitor()
- +visit(text : Text) : void
- +visit(entity : Entity) : void
+interface Rendable {
+ #Rendable() 
+ +render(visitor : RenderVisitor&) : void
+ +getLocation() : SDL_Rect
+ +getTexture() : SDL_Texture*
+}
 }
 
-class RenderVisitor {
- +RenderVisitor(camera : Camera)
- +visit(text : Text) : void
- +visit(entity : Entity) : void
- +setCamera(camera : Camera) : void
- -m_camera : Camera
+namespace Sprite {
+' Stores extrensic data of sprites
+class SpriteFactory {
+ +SpriteFactory()
+ +loadSprite(metadata : std::string) : void
+ +createIntriniscSprite(name : std::string) : IntrinsicSprite
+ -m_sprites : std::map<std::string, ExtrensicSprite>
 }
+
+struct ExtrensicSprite {
+ +texture : std::unique_ptr<SDL_Texture>
+ +cuts : std::vector<SDL_Rect>
+}
+
+class IntrinsicSprite {
+ +IntrinsicSprite(texture : SDL_Texture*, cuts : std::vector<SDL_Rect>&)
+ +getTexture() : SDL_Texture*
+ +setNextCut() : void
+ +getCut() : SDL_Rect
+ +setCut(index : std::int32_t) : void
+ +getTotalCuts() : std::int32_t
+
+ -m_index : std::int32_t
+ -m_cuts : std::vector<SDL_Rect>&
+ -m_texture : SDL_Texture*
+}
+}
+
+SpriteFactory *-- ExtrensicSprite : has many
+SpriteFactory --> IntrinsicSprite : creates
+Entity *-- IntrinsicSprite
 
 RenderVisitor ..|> Visitor : implements
 
@@ -249,12 +300,12 @@ EntityNothingUpdate ..|> EntityUpdateStrategy : Implements
 
 DriverLoop o-- IController : has one or many
 DriverLoop *-- InputHandler : has
-DriverLoop *-- Entity : Has many 
+
 
 Keyboard ..|> IController : Implements
 
 InputHandler --> IController : Uses
-InputHandler o-- EntityCommand : Contains Many
+InputHandler o-- ICommand : Contains Many
 
 EntityCommand o-- Entity : Contains
 EntityCommand ..|> ICommand : Implements
@@ -265,7 +316,7 @@ Entity ..|> Updatable : Implements
 
 Entity o-- EntityMovementStrategy : Contains
 Entity o-- EntityUpdateStrategy : Contains
-Entity *-- Sprite : has a
+' Entity *-- Sprite : has a
 
 
 Monster --|> Entity : Extends

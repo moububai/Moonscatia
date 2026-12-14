@@ -14,9 +14,22 @@ void Entity::update() {
     m_updateStrategy->update();
 }
 
-void Entity::render(SDL_Renderer *renderer) {
-    m_sprite.setPosition(m_position.at(Cartesian::X), m_position.at(Cartesian::Y));
-    m_sprite.drawSprite(renderer);
+void Entity::render(RenderVisitor &visitor) {
+    visitor.visit(*this);
+}
+
+SDL_Texture *Entity::getTexture() {
+    return m_sprite.getCurrent();
+}
+
+//  Perhaps needs to get sprite cut to while at it, for now assuming single
+//  sprite
+SDL_Rect Entity::getLocation() {
+    SDL_Rect location{m_position.at(Cartesian::Axis::X),
+                      m_position.at(Cartesian::Axis::Y),
+                      m_sprite.getWidth(),
+                      m_sprite.getHeight()};
+    return location;
 }
 
 const Cartesian::Vector<double, 3> &Entity::getPosition() const {

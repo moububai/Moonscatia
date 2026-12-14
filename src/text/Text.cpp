@@ -20,20 +20,19 @@ Text::Text(const std::string &text, TTF_Font *font, SDL_Color color,
             (SDL_CreateTextureFromSurface(renderer, textSurface.get()));
 }
 
-void Text::render(SDL_Renderer *renderer) {
-    if (SDL_RenderCopyEx(renderer, m_text.get(), &m_textLocation,
-                &m_textLocation, 0.0, nullptr, SDL_FLIP_NONE) !=
-            TextUtils::TEXT_RENDER_SUCCESS) {
-        throw std::logic_error(std::format("SDL Failed to render text\n"
-                    "SDL Error : {}", SDL_GetError()));
-    }
+void Text::render(RenderVisitor &visitor) {
+    visitor.vist(*this);
+}
+
+SDL_Texture *Text::getTexture() {
+    return m_text.get();
+}
+
+SDL_Rect Text::getLocation() {
+    return m_textLocation;
 }
 
 void Text::setPosition(std::int32_t x, std::int32_t y) {
     m_textLocation.x = x;
     m_textLocation.y = y;
-}
-
-SDL_Texture *Text::getTexture() {
-    return m_text.get();
 }
