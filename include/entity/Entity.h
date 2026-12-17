@@ -7,9 +7,11 @@
 #include "Rendable.h"
 #include "Updatable.h"
 #include "EntityAction.h"
-#include "SpriteMap.h"
+#include "IntrinsicSprite.h"
 
 #include <memory>
+
+#include <SDL2/SDL.h>
 
 //  Abstract away Images in next update
 //  Currently Just using blocks and states
@@ -21,6 +23,7 @@ class Entity : public Updatable, public Rendable {
     void update() override;
 
     void render(RenderVisitor &visitor) override;
+    void setSprite(IntriniscSprite sprite) override;
     SDL_Texture *getTexture() override;
     SDL_Rect getLocation() override;
 
@@ -41,6 +44,6 @@ class Entity : public Updatable, public Rendable {
     Cartesian::Vector<double, 3> m_position{};
     std::unique_ptr<EntityUpdateStrategy> m_updateStrategy{};
     std::unique_ptr<EntityMovementStrategy> m_movementStrategy{};
-    SpriteMap m_sprite{100, 300};
+    IntrinsicSprite m_sprite;
 };
 #endif //  ENTITY_H

@@ -20,7 +20,7 @@ DriverLoop::DriverLoop(SDL_EventType exitCondition) :
         m_exitCondition{exitCondition},
         m_userEvents{},
         m_updatables{},
-        m_rendables{}
+        m_rendables{},
 {}
 
 void DriverLoop::addController(std::shared_ptr<IController> controller) {
@@ -145,10 +145,12 @@ void DriverLoop::render(const std::uint64_t frameDistance) {
                 SDL_GetError()));
     }
 
+    Camera camera{SDL_Rect(0, 0, 1920, 1080), m_window->getRenderer()};
+    RenderVisitor visitor(camera);
+
     for (auto &rendable : m_rendables) {
-        rendable->render(m_window->getRenderer());
+        visitor.visit(rendable);
     }
 
     SDL_RenderPresent(m_window->getRenderer());
 }
-

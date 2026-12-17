@@ -275,7 +275,8 @@ class IntrinsicSprite {
 }
 }
 
-SpriteFactory *-- ExtrensicSprite : has many
+ExtrensicSprite --* IntrinsicSprite : is made of
+SpriteFactory *-- ExtrensicSprite : stores
 SpriteFactory --> IntrinsicSprite : creates
 Entity *-- IntrinsicSprite
 

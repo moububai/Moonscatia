@@ -4,5 +4,8 @@ build/*
 resources/music/*
 resources/music/
 
+external/*
+external/
+
 errors.txt
 Moonscatia
