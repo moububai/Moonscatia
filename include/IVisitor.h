@@ -13,7 +13,7 @@ class IVisitor {
  protected:
     IVisitor() = default;
     IVisitor(const IVisitor&) = default;
-    IVisitor &opertor=(const IVisitor&) = default;
+    IVisitor &operator=(const IVisitor&) = default;
     IVisitor(IVisitor&&) = default;
     IVisitor& operator=(IVisitor&&) = default;
 };

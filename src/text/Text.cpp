@@ -6,7 +6,8 @@
 #include <format>
 
 Text::Text(const std::string &text, TTF_Font *font, SDL_Color color,
-        std::size_t size, SDL_Renderer *renderer) {
+        std::size_t size, SDL_Renderer *renderer) : 
+        m_textLocation{} {
     auto textSurface = std::unique_ptr<SDL_Surface, decltype(TextUtils::surfaceDelter)>
             (TTF_RenderText_Solid(font, text.c_str(), color));
     if (!textSurface) {
@@ -21,7 +22,7 @@ Text::Text(const std::string &text, TTF_Font *font, SDL_Color color,
 }
 
 void Text::render(RenderVisitor &visitor) {
-    visitor.vist(*this);
+    visitor.visit(*this);
 }
 
 SDL_Texture *Text::getTexture() {

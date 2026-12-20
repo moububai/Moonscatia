@@ -23,7 +23,7 @@ class Entity : public Updatable, public Rendable {
     void update() override;
 
     void render(RenderVisitor &visitor) override;
-    void setSprite(IntriniscSprite sprite) override;
+    void setSprite(IntrinsicSprite sprite);
     SDL_Texture *getTexture() override;
     SDL_Rect getLocation() override;
 
@@ -38,7 +38,8 @@ class Entity : public Updatable, public Rendable {
     void performAction(EntityAction action, Polar::Coordinate<double> coord = {});
   protected:
     Entity(std::unique_ptr<EntityUpdateStrategy> updateStrategy,
-            std::unique_ptr<EntityMovementStrategy> movementStrategy);
+           std::unique_ptr<EntityMovementStrategy> movementStrategy,
+           IntrinsicSprite sprite);
 
   private:
     Cartesian::Vector<double, 3> m_position{};

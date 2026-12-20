@@ -5,9 +5,11 @@
 #include "Entity.h"
 
 Entity::Entity(std::unique_ptr<EntityUpdateStrategy> updateStrategy,
-               std::unique_ptr<EntityMovementStrategy> movementStrategy) :
+               std::unique_ptr<EntityMovementStrategy> movementStrategy,
+               IntrinsicSprite sprite) :
         m_updateStrategy{std::move(updateStrategy)},
-        m_movementStrategy{std::move(movementStrategy)}
+        m_movementStrategy{std::move(movementStrategy)},
+        m_sprite{sprite}
 {}
 
 void Entity::update() {
@@ -19,17 +21,13 @@ void Entity::render(RenderVisitor &visitor) {
 }
 
 SDL_Texture *Entity::getTexture() {
-    return m_sprite.getCurrent();
+    return m_sprite.getTexture();
 }
 
 //  Perhaps needs to get sprite cut to while at it, for now assuming single
 //  sprite
 SDL_Rect Entity::getLocation() {
-    SDL_Rect location{m_position.at(Cartesian::Axis::X),
-                      m_position.at(Cartesian::Axis::Y),
-                      m_sprite.getWidth(),
-                      m_sprite.getHeight()};
-    return location;
+    return m_sprite.getCut();
 }
 
 const Cartesian::Vector<double, 3> &Entity::getPosition() const {

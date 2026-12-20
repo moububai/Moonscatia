@@ -14,6 +14,5 @@ class Driver {
  private:
     View::Window m_window;
     std::unique_ptr<IGameLoop> m_loop;
-    Player m_testPlayer;
 };
 #endif  //  DRIVER_H

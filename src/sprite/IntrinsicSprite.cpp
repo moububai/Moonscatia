@@ -6,14 +6,14 @@ static constexpr std::int32_t s_invalidCut{-1};
 
 IntrinsicSprite::IntrinsicSprite(
         std::shared_ptr<ExtrensicSprite> extrensicSprite) :
-        m_totalCuts{static_cast<std::int32_t>(extrensicSprite.get().cuts.size())},
+        m_totalCuts{static_cast<std::int32_t>(extrensicSprite->cuts.size())},
         m_index{},
-        m_extrensicSprite{extrensicSprite},
+        m_extrensicSprite{extrensicSprite}
 {}
 
 SDL_Texture *IntrinsicSprite::getTexture() {
     if (auto extrensicSprite = m_extrensicSprite.lock()) {
-        return extrensicSprite.texture().get();
+        return extrensicSprite->texture.get();
     }
     return nullptr;
 }
@@ -25,7 +25,7 @@ void IntrinsicSprite::setNextCut() {
 
 SDL_Rect IntrinsicSprite::getCut() const {
     if (auto extrensicSprite = m_extrensicSprite.lock()) {
-        return extrensicSprite.cuts.at(m_index);
+        return extrensicSprite->cuts.at(m_index);
     }
     return SDL_Rect(s_invalidCut, s_invalidCut, s_invalidCut, s_invalidCut);
 }

@@ -15,14 +15,18 @@ enum SdlSignals : int{
 //  Change later
 static void initalizeSDL();
 static void finalizeSDL();
+static void run();
 
 int main() {
     initalizeSDL();
-    Driver driver;
-
-    driver.start();
+    run();
     finalizeSDL();
     return 0;
+}
+
+static void run() {
+    Driver driver;
+    driver.start();
 }
 
 static void initalizeSDL() {
@@ -52,7 +56,9 @@ static void initalizeSDL() {
 }
 
 static void finalizeSDL() {
+    std::cout << "Quiting SDL" << std::endl;
     TTF_Quit();
+    Mix_Quit();
     IMG_Quit();
     SDL_Quit();
 }

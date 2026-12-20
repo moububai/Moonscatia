@@ -7,6 +7,12 @@
 
 #include <memory>
 
+namespace RenderUtils {
+enum Status {
+    RENDER_SUCCESS = 0
+};
+}
+
 class RenderVisitor : public IVisitor {
  public:
     explicit RenderVisitor(std::weak_ptr<Camera> camera);

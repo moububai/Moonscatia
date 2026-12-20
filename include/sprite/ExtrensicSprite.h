@@ -1,8 +1,8 @@
 //  Copyright 2026 Moububai
 #ifndef  EXTRENSIC_SPRITE_H
-#define  EXTRENSIC_SRPITE_H
+#define  EXTRENSIC_SPRITE_H
 
-#include "SdlUtils.h"
+#include "SdlRaii.h"
 
 #include <SDL2/SDL.h>
 

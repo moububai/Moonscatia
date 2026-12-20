@@ -14,6 +14,8 @@ class Camera {
     const Cartesian::Vector<std::int32_t, 2> getWorldPosition() const;
     void move(Cartesian::Vector<std::int32_t, 2> direction);
     void activate();
+    bool contains(SDL_Rect rect) {return true;} //  Implement later with moving
+                                                //  maps
     SDL_Renderer *getRenderer() noexcept;
  private:
     Cartesian::Vector<std::int32_t, 2> m_worldPosition{};

@@ -13,7 +13,7 @@ inline auto textureDeleter = [] (SDL_Texture *texture) {
     }
 };
 
-inline auto surfaceDelter = [] (SDL_Surface *surface) {
+inline auto surfaceDeleter = [] (SDL_Surface *surface) {
     if (surface) {
         SDL_FreeSurface(surface);
     }

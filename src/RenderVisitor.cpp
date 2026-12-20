@@ -1,6 +1,11 @@
 //  Copyright 2026 Moububai
 
 #include "RenderVisitor.h"
+#include "Text.h"
+#include "Entity.h"
+
+#include <stdexcept>
+#include <format>
 
 RenderVisitor::RenderVisitor(std::weak_ptr<Camera> camera) :
     m_camera{camera}
@@ -15,13 +20,15 @@ void RenderVisitor::setCamera(std::weak_ptr<Camera> camera) {
 void RenderVisitor::visit(Text &text) {
     if (auto camera = m_camera.lock()) {
         camera->activate();
+        SDL_Rect location{text.getLocation()};
 
-        if (!camera.contains(text.getLocation()) {
-            return;    
+
+        if (!camera->contains(location)) {
+            return;
         }
 
-        if (SDL_RenderCopyEx(m_camera->getRenderer(), text.getTexture(),
-                    text.getLocation(), text.getAngle(), 
+        if (SDL_RenderCopyEx(camera->getRenderer(), text.getTexture(),
+                    &location, &location, text.getAngle(), 
                     nullptr, SDL_FLIP_NONE) != RenderUtils::RENDER_SUCCESS) {
             throw std::logic_error(std::format("SDL Failed to render text\n"
                     "SDL Error : {}", SDL_GetError()));
@@ -32,13 +39,17 @@ void RenderVisitor::visit(Text &text) {
 void RenderVisitor::visit(Entity &entity) {
     if (auto camera = m_camera.lock()) {
         camera->activate();
+        SDL_Rect renderQuad{entity.getLocation()};
+        renderQuad.x = entity.getPosition().at(Cartesian::Axis::X);
+        renderQuad.y = entity.getPosition().at(Cartesian::Axis::Y);
 
-        if (!camera.contains(entity.getLocation()) {
+        if (!camera->contains(renderQuad)) {
             return;    
         }
 
-        if (SDL_RenderCopyEx(m_camera->getRenderer(), entity.getTexture(),
-                    entity.getSpriteDim(), entity.getAngle(), 
+        SDL_Rect location{entity.getLocation()};
+        if (SDL_RenderCopyEx(camera->getRenderer(), entity.getTexture(),
+                    &location, &renderQuad, entity.getAngle(), 
                     nullptr, SDL_FLIP_NONE) != RenderUtils::RENDER_SUCCESS) {
             throw std::logic_error(std::format("SDL Failed to render entity\n"
                     "SDL Error : {}", SDL_GetError()));

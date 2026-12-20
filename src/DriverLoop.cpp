@@ -8,8 +8,11 @@
 #include "MusicRecord.h"
 #include "SoundRecord.h"
 #include "Sound.h"
+#include "Camera.h"
+#include "RenderVisitor.h"
 
 #include <stdexcept>
+#include <memory>
 
 static constexpr Utils::Driver::Milliseconds s_timePerUpdate{100};
 
@@ -20,7 +23,7 @@ DriverLoop::DriverLoop(SDL_EventType exitCondition) :
         m_exitCondition{exitCondition},
         m_userEvents{},
         m_updatables{},
-        m_rendables{},
+        m_rendables{}
 {}
 
 void DriverLoop::addController(std::shared_ptr<IController> controller) {
@@ -145,12 +148,14 @@ void DriverLoop::render(const std::uint64_t frameDistance) {
                 SDL_GetError()));
     }
 
-    Camera camera{SDL_Rect(0, 0, 1920, 1080), m_window->getRenderer()};
+    auto camera = std::make_shared<Camera>(SDL_Rect(0, 0, 1920, 1080),
+                m_window->getRenderer());
     RenderVisitor visitor(camera);
 
     for (auto &rendable : m_rendables) {
-        visitor.visit(rendable);
+        rendable->render(visitor);
     }
+
 
     SDL_RenderPresent(m_window->getRenderer());
 }

@@ -2,8 +2,11 @@
 
 #include "Camera.h"
 
+#include <stdexcept>
+#include <format>
+
 Camera::Camera(const SDL_Rect viewport, SDL_Renderer* renderer) :
-        m_renderer{rendererer},
+        m_renderer{renderer},
         m_viewport{viewport}
 {}
 
@@ -21,10 +24,15 @@ void Camera::move(Cartesian::Vector<std::int32_t, 2> direction) {
 }
 
 void Camera::activate() {
-
+    if (SDL_RenderSetViewport(m_renderer, &m_viewport) != 0) {
+        throw std::logic_error(std::format("Camera could not activate viewport"
+                    "SDL Error : {}", SDL_GetError()));
+    }
 }
 
-SDL_Renderer *get
+SDL_Renderer *Camera::getRenderer() noexcept {
+    return m_renderer;
+}
 
 
 

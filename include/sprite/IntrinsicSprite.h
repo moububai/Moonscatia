@@ -2,7 +2,7 @@
 #ifndef  INTRINSIC_SPRITE_H
 #define  INTRINSIC_SPRITE_H
 
-#include "ExtresnicSprite.h"
+#include "ExtrensicSprite.h"
 
 #include <cstdint>
 #include <memory>
